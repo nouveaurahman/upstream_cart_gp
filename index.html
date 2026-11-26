@@ -106,7 +106,7 @@
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-800 pb-4 mb-6">
                 <div>
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00A19C]/15 border border-[#00A19C]/40 text-[#00F5E1] text-xs font-semibold tracking-wider uppercase mb-1.5">
-                        <span>❄️ PETRONAS UPSTREAM & FLNG CIRCUIT</span>
+                        <span>PETRONAS UPSTREAM & FLNG CIRCUIT</span>
                     </div>
                     <h1 class="font-racing text-2xl sm:text-3xl font-black tracking-tight text-white">
                         PETRONAS LNG KART GP
@@ -116,46 +116,75 @@
                 <!-- 4-Step Progress Pills -->
                 <div class="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-racing font-bold">
                     <button id="step-pill-1" class="px-2.5 py-1.5 rounded-lg bg-[#00A19C] text-white border border-[#00F5E1] cursor-pointer transition">1. PROFILE</button>
-                    <span class="text-slate-600">›</span>
+                    <span class="text-slate-600">&rsaquo;</span>
                     <button id="step-pill-2" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-700 cursor-pointer transition">2. PLAYERS</button>
-                    <span class="text-slate-600">›</span>
+                    <span class="text-slate-600">&rsaquo;</span>
                     <button id="step-pill-3" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-700 cursor-pointer transition">3. CONTROLS</button>
-                    <span class="text-slate-600">›</span>
+                    <span class="text-slate-600">&rsaquo;</span>
                     <button id="step-pill-4" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-700 cursor-pointer transition">4. START</button>
                 </div>
             </div>
 
-            <!-- ==================== PAGE 1: REGISTER USERNAME & LEADERBOARD ==================== -->
+            <!-- ==================== PAGE 1: REGISTER USERNAME, POD & LEADERBOARD ==================== -->
             <div id="menu-page-1" class="space-y-5">
                 <div class="text-center sm:text-left">
-                    <h2 class="font-racing text-lg sm:text-xl font-bold text-[#00F5E1] uppercase">Step 1: Register Driver & Overall Leaderboard</h2>
-                    <p class="text-xs text-slate-400 mt-0.5">Enter your driver callsign to track your cumulative championship points across all 5-lap races.</p>
+                    <h2 class="font-racing text-lg sm:text-xl font-bold text-[#00F5E1] uppercase">Step 1: Register Driver, Pod & Overall Leaderboard</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Enter your driver callsign and select your pod to track cumulative championship points across 5-lap races.</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                    <!-- Username Registration Box -->
+                    <!-- Username & Pod Registration Box -->
                     <div class="bg-slate-900/90 p-5 rounded-xl border border-[#00A19C]/50 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
-                                <span class="text-xs font-racing font-bold uppercase tracking-wider text-[#00F5E1]">📝 DRIVER REGISTRATION</span>
+                                <span class="text-xs font-racing font-bold uppercase tracking-wider text-[#00F5E1]">DRIVER REGISTRATION</span>
                                 <span id="auth-status-badge" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">Connecting...</span>
                             </div>
                             <div class="space-y-3.5">
-                                <div>
-                                    <label class="block text-xs uppercase tracking-wider text-slate-300 font-bold mb-1.5">👤 Player 1 Username</label>
-                                    <input id="p1-username-input" type="text" maxlength="16" placeholder="e.g. Captain_Amir" value="FLNG_Racer1"
-                                        class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-[#00A19C] text-white text-sm font-bold focus:outline-none focus:border-[#00F5E1]" />
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-xs uppercase tracking-wider text-slate-300 font-bold mb-1.5">Player 1 Username</label>
+                                        <input id="p1-username-input" type="text" maxlength="16" placeholder="e.g. Captain_Amir" value="FLNG_Racer1"
+                                            class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-[#00A19C] text-white text-sm font-bold focus:outline-none focus:border-[#00F5E1]" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs uppercase tracking-wider text-[#00F5E1] font-bold mb-1.5">Select Pod</label>
+                                        <select id="p1-pod-select"
+                                            class="w-full px-2.5 py-2.5 rounded-lg bg-slate-950 border border-[#00A19C] text-white text-sm font-bold focus:outline-none focus:border-[#00F5E1]">
+                                            <option value="Upstream" selected>Upstream</option>
+                                            <option value="Plant">Plant</option>
+                                            <option value="LMT">LMT</option>
+                                            <option value="GLIP">GLIP</option>
+                                            <option value="R+M">R+M</option>
+                                            <option value="Others">Others</option>
+                                        </select>
+                                    </div>
                                 </div>
-                                <div id="p2-username-wrap">
-                                    <label class="block text-xs uppercase tracking-wider text-amber-300 font-bold mb-1.5">👥 Player 2 Username <span class="text-[10px] text-slate-400 font-normal">(Used if 2P mode selected)</span></label>
-                                    <input id="p2-username-input" type="text" maxlength="16" placeholder="e.g. Turbo_Zara" value="Cryo_Racer2"
-                                        class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-amber-400/80 text-white text-sm font-bold focus:outline-none focus:border-amber-200" />
+
+                                <div id="p2-username-wrap" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-xs uppercase tracking-wider text-amber-300 font-bold mb-1.5">Player 2 Username <span class="text-[10px] text-slate-400 font-normal">(2P mode)</span></label>
+                                        <input id="p2-username-input" type="text" maxlength="16" placeholder="e.g. Turbo_Zara" value="Cryo_Racer2"
+                                            class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-amber-400/80 text-white text-sm font-bold focus:outline-none focus:border-amber-200" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs uppercase tracking-wider text-amber-300 font-bold mb-1.5">P2 Pod</label>
+                                        <select id="p2-pod-select"
+                                            class="w-full px-2.5 py-2.5 rounded-lg bg-slate-950 border border-amber-400/80 text-white text-sm font-bold focus:outline-none focus:border-amber-200">
+                                            <option value="Upstream">Upstream</option>
+                                            <option value="Plant" selected>Plant</option>
+                                            <option value="LMT">LMT</option>
+                                            <option value="GLIP">GLIP</option>
+                                            <option value="R+M">R+M</option>
+                                            <option value="Others">Others</option>
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                         <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-300 leading-relaxed">
-                            🏆 <b class="text-[#00F5E1]">How Overall Score Works:</b><br>
-                            Earn Placement Points (<b class="text-white">1st: 1000</b>, <b class="text-white">2nd: 750</b>, <b class="text-white">3rd: 550</b>, <b class="text-white">4th: 400</b>) plus a <b class="text-white">Speed Time Bonus</b>! Racing again with the same username adds to your total score.
+                            <b class="text-[#00F5E1]">How Overall Score Works:</b><br>
+                            Placement Points (<b class="text-white">1st: 1000</b>, <b class="text-white">2nd: 750</b>, <b class="text-white">3rd: 550</b>, <b class="text-white">4th: 400</b>) + <b class="text-white">Speed Time Bonus</b> &minus; <b class="text-rose-400">100 PTS per hit</b> (barriers, karts, rockets, or cryo frost). Minimum 0 net points per race.
                         </div>
                     </div>
 
@@ -163,7 +192,7 @@
                     <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800">
-                                <h3 class="text-xs font-racing font-bold uppercase tracking-wider text-amber-300">🏆 OVERALL LNG LEADERBOARD</h3>
+                                <h3 class="text-xs font-racing font-bold uppercase tracking-wider text-amber-300">OVERALL LNG LEADERBOARD</h3>
                                 <span class="text-[10px] text-slate-400">Top Registered Drivers</span>
                             </div>
                             <div id="start-leaderboard-list" class="space-y-2 max-h-56 overflow-y-auto pr-1 text-xs">
@@ -175,7 +204,7 @@
 
                 <div class="flex justify-end pt-3 border-t border-slate-800">
                     <button id="btn-next-to-2" class="btn-arcade font-racing px-7 py-3 rounded-xl font-bold text-sm tracking-wider uppercase cursor-pointer">
-                        NEXT: SELECT PLAYERS & KART →
+                        NEXT: SELECT PLAYERS & KART &rarr;
                     </button>
                 </div>
             </div>
@@ -200,10 +229,10 @@
                     </div>
                     <div class="flex gap-2.5 w-full sm:w-auto">
                         <button id="btn-mode-1p" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl font-racing text-xs font-bold uppercase bg-[#00A19C] text-white border border-[#00F5E1] transition cursor-pointer">
-                            👤 1 Player
+                            1 Player
                         </button>
                         <button id="btn-mode-2p" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl font-racing text-xs font-bold uppercase bg-slate-800 text-slate-300 border border-slate-700 hover:border-[#00F5E1] transition cursor-pointer">
-                            👥 2 Players (Split-Screen)
+                            2 Players (Split-Screen)
                         </button>
                     </div>
                 </div>
@@ -215,10 +244,10 @@
 
                 <div class="flex justify-between items-center pt-3 border-t border-slate-800">
                     <button id="btn-back-to-1" class="glass-panel font-racing px-5 py-3 rounded-xl text-xs font-bold text-slate-300 hover:text-white uppercase cursor-pointer">
-                        ← BACK
+                        &larr; BACK
                     </button>
                     <button id="btn-next-to-3" class="btn-arcade font-racing px-7 py-3 rounded-xl font-bold text-sm tracking-wider uppercase cursor-pointer">
-                        NEXT: INSTRUCTIONS →
+                        NEXT: INSTRUCTIONS &rarr;
                     </button>
                 </div>
             </div>
@@ -230,7 +259,7 @@
                         <div class="flex items-center gap-2">
                             <h2 class="font-racing text-lg sm:text-xl font-bold text-[#00F5E1] uppercase">Step 3: Race Controls & LNG Power-Ups</h2>
                             <span id="controls-mode-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-racing font-bold uppercase bg-[#00A19C]/25 border border-[#00F5E1] text-[#00F5E1]">
-                                👤 1 PLAYER MODE
+                                1 PLAYER MODE
                             </span>
                         </div>
                         <p id="controls-mode-subtitle" class="text-xs text-slate-400 mt-0.5">
@@ -241,10 +270,10 @@
                     <!-- Quick Mode Switcher / Preview on Controls Page -->
                     <div class="flex items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800 self-start sm:self-auto">
                         <button id="btn-ctrl-mode-1p" class="px-3 py-1.5 rounded-lg font-racing text-[10px] font-bold uppercase bg-[#00A19C] text-white border border-[#00F5E1] cursor-pointer transition">
-                            👤 1P Controls
+                            1P Controls
                         </button>
                         <button id="btn-ctrl-mode-2p" class="px-3 py-1.5 rounded-lg font-racing text-[10px] font-bold uppercase bg-transparent text-slate-400 border border-transparent hover:text-white cursor-pointer transition">
-                            👥 2P Controls
+                            2P Controls
                         </button>
                     </div>
                 </div>
@@ -255,8 +284,8 @@
                     <div class="bg-slate-900/90 p-5 rounded-xl border border-[#00A19C]/70 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800">
-                                <h3 class="text-[#00F5E1] font-racing font-bold uppercase tracking-wider text-sm">👤 SINGLE PLAYER CONTROLS</h3>
-                                <span class="px-2.5 py-0.5 rounded bg-[#00A19C]/20 text-[#00F5E1] font-bold text-[10px]">FULL SCREEN • VS 3 AI</span>
+                                <h3 class="text-[#00F5E1] font-racing font-bold uppercase tracking-wider text-sm">SINGLE PLAYER CONTROLS</h3>
+                                <span class="px-2.5 py-0.5 rounded bg-[#00A19C]/20 text-[#00F5E1] font-bold text-[10px]">FULL SCREEN &bull; VS 3 AI</span>
                             </div>
                             <div class="space-y-3 text-slate-300">
                                 <div class="flex justify-between items-center">
@@ -269,7 +298,7 @@
                                 </div>
                                 <div class="flex justify-between items-center">
                                     <span>Brake / Smooth Reverse:</span>
-                                    <b class="text-white">Hold S or ▼ DOWN</b>
+                                    <b class="text-white">Hold S or DOWN</b>
                                 </div>
                                 <div class="flex justify-between items-center">
                                     <span>Hop & Drift Boost:</span>
@@ -277,16 +306,16 @@
                                 </div>
                                 <div class="flex justify-between items-center">
                                     <span>Camera / Reset Kart:</span>
-                                    <b class="text-white">C (Camera) • R (Reset)</b>
+                                    <b class="text-white">C (Camera) &bull; R (Reset)</b>
                                 </div>
                                 <div class="flex justify-between items-center pt-2.5 border-t border-slate-800">
-                                    <span class="text-[#00F5E1] font-bold text-sm">🚀 Fire LNG Power-Up:</span>
+                                    <span class="text-[#00F5E1] font-bold text-sm">Fire LNG Power-Up:</span>
                                     <kbd class="px-3 py-1 rounded-lg bg-[#00A19C] text-slate-950 font-black text-xs shadow">E, Q, SHIFT or ENTER</kbd>
                                 </div>
                             </div>
                         </div>
                         <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400">
-                            💡 <b class="text-slate-200">Pro Tip:</b> Press your Power-Up key while the item box is spinning to lock it in immediately, then press again to fire!
+                            <b class="text-rose-400">Penalty Rule:</b> Hitting walls, rival karts, cryo frost, or rockets deducts <b class="text-white">100 PTS</b> per hit.
                         </div>
                     </div>
 
@@ -294,19 +323,19 @@
                     <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800">
-                                <h3 class="text-slate-200 font-racing font-bold uppercase tracking-wider text-sm">❄️ LNG POWER-UP CRATES (🎁)</h3>
+                                <h3 class="text-slate-200 font-racing font-bold uppercase tracking-wider text-sm">LNG POWER-UP CRATES</h3>
                                 <span class="text-[10px] text-[#00F5E1] font-bold">5 OFFSHORE & LNG ITEMS</span>
                             </div>
                             <div class="space-y-2.5 text-slate-300">
-                                <div class="flex items-center gap-2.5"><span class="text-base">🔥</span> <div><b class="text-white">Clean Gas Boost:</b> High-pressure LNG turbo surge</div></div>
-                                <div class="flex items-center gap-2.5"><span class="text-base">🚀</span> <div><b class="text-white">Cryo Rocket:</b> Locks onto the rival kart ahead of you</div></div>
-                                <div class="flex items-center gap-2.5"><span class="text-base">❄️</span> <div><b class="text-white">Cryo Frost (-162°C):</b> Drops an icy patch that spins rivals</div></div>
-                                <div class="flex items-center gap-2.5"><span class="text-base">📡</span> <div><b class="text-white">Sonar Pulse:</b> Acoustic wave slows all other drivers</div></div>
-                                <div class="flex items-center gap-2.5"><span class="text-base">🛡️</span> <div><b class="text-white">Tank Dome Shield:</b> Full invincibility against hazards</div></div>
+                                <div class="flex items-center gap-2.5"><span>🔥</span> <div><b class="text-white">Clean Gas Boost:</b> High-pressure LNG turbo surge</div></div>
+                                <div class="flex items-center gap-2.5"><span>🚀</span> <div><b class="text-white">Cryo Rocket:</b> Locks onto the rival kart ahead of you</div></div>
+                                <div class="flex items-center gap-2.5"><span>❄️</span> <div><b class="text-white">Cryo Frost (-162°C):</b> Drops an icy patch that spins rivals</div></div>
+                                <div class="flex items-center gap-2.5"><span>📡</span> <div><b class="text-white">Sonar Pulse:</b> Acoustic wave slows all other drivers</div></div>
+                                <div class="flex items-center gap-2.5"><span>🛡️</span> <div><b class="text-white">Tank Dome Shield:</b> Full invincibility against hazards</div></div>
                             </div>
                         </div>
                         <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400">
-                            📱 <b class="text-slate-200">Touch / Mouse Support:</b> You can also click the top <b class="text-[#00F5E1]">P1 ITEM BOX</b> or use on-screen pedals.
+                            <b class="text-slate-200">Touch / Mouse Support:</b> Click the top <b class="text-[#00F5E1]">P1 ITEM BOX</b> or use on-screen pedals.
                         </div>
                     </div>
                 </div>
@@ -317,7 +346,7 @@
                     <div class="bg-slate-900/90 p-5 rounded-xl border-2 border-[#00A19C]">
                         <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800">
                             <div>
-                                <h3 class="text-[#00F5E1] font-racing font-bold uppercase tracking-wider text-sm">👤 PLAYER 1</h3>
+                                <h3 class="text-[#00F5E1] font-racing font-bold uppercase tracking-wider text-sm">PLAYER 1</h3>
                                 <span id="ctrl-p1-name-tag" class="text-[10px] text-slate-400">Left Side of Keyboard</span>
                             </div>
                             <span class="px-2 py-0.5 rounded bg-[#00A19C]/20 text-[#00F5E1] font-bold text-[10px]">LEFT SCREEN</span>
@@ -336,7 +365,7 @@
                                 <kbd class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-[#00F5E1] font-bold">SPACEBAR</kbd>
                             </div>
                             <div class="flex justify-between items-center pt-2.5 border-t border-slate-800">
-                                <span class="text-[#00F5E1] font-bold">🚀 P1 Use Item:</span>
+                                <span class="text-[#00F5E1] font-bold">P1 Use Item:</span>
                                 <kbd class="px-2.5 py-1 rounded bg-[#00A19C] text-slate-950 font-black">E, Q or L-SHIFT</kbd>
                             </div>
                         </div>
@@ -346,7 +375,7 @@
                     <div class="bg-slate-900/90 p-5 rounded-xl border-2 border-amber-400">
                         <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800">
                             <div>
-                                <h3 class="text-amber-400 font-racing font-bold uppercase tracking-wider text-sm">👥 PLAYER 2</h3>
+                                <h3 class="text-amber-400 font-racing font-bold uppercase tracking-wider text-sm">PLAYER 2</h3>
                                 <span id="ctrl-p2-name-tag" class="text-[10px] text-slate-400">Right Side of Keyboard</span>
                             </div>
                             <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold text-[10px]">RIGHT SCREEN</span>
@@ -354,18 +383,18 @@
                         <div class="space-y-2.5 text-slate-300">
                             <div class="flex justify-between items-center">
                                 <span>Accelerate / Steer:</span>
-                                <kbd class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-white font-bold">▲ ▼ ◀ ▶ ARROWS</kbd>
+                                <kbd class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-white font-bold">ARROW KEYS</kbd>
                             </div>
                             <div class="flex justify-between items-center">
                                 <span>Brake / Reverse:</span>
-                                <b class="text-white">Hold ▼ DOWN</b>
+                                <b class="text-white">Hold DOWN</b>
                             </div>
                             <div class="flex justify-between items-center">
                                 <span>Hop & Drift Boost:</span>
                                 <kbd class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-amber-300 font-bold">RIGHT SHIFT</kbd>
                             </div>
                             <div class="flex justify-between items-center pt-2.5 border-t border-slate-800">
-                                <span class="text-amber-300 font-bold">🚀 P2 Use Item:</span>
+                                <span class="text-amber-300 font-bold">P2 Use Item:</span>
                                 <kbd class="px-2.5 py-1 rounded bg-amber-400 text-slate-950 font-black">ENTER or /</kbd>
                             </div>
                         </div>
@@ -373,23 +402,24 @@
 
                     <!-- LNG Power-Ups Card (2P View) -->
                     <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800">
-                        <h3 class="text-slate-200 font-racing font-bold uppercase mb-3 pb-2 border-b border-slate-800 tracking-wider text-sm">❄️ LNG POWER-UPS (🎁)</h3>
+                        <h3 class="text-slate-200 font-racing font-bold uppercase mb-3 pb-2 border-b border-slate-800 tracking-wider text-sm">LNG POWER-UPS & PENALTIES</h3>
                         <div class="space-y-2 text-slate-300">
                             <div>🔥 <b class="text-white">Clean Gas Boost:</b> Instant high-speed surge</div>
                             <div>🚀 <b class="text-white">Cryo Rocket:</b> Homes in on rival ahead</div>
                             <div>❄️ <b class="text-white">Cryo Frost (-162°C):</b> Spins out tailgaters</div>
                             <div>📡 <b class="text-white">Sonar Pulse:</b> Slows all other drivers</div>
                             <div>🛡️ <b class="text-white">Tank Dome Shield:</b> Blocks all hazards</div>
+                            <div class="pt-1 text-rose-400 font-semibold">💥 Hit penalty: -100 PTS per collision</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="flex justify-between items-center pt-3 border-t border-slate-800">
                     <button id="btn-back-to-2" class="glass-panel font-racing px-5 py-3 rounded-xl text-xs font-bold text-slate-300 hover:text-white uppercase cursor-pointer">
-                        ← BACK
+                        &larr; BACK
                     </button>
                     <button id="btn-next-to-4" class="btn-arcade font-racing px-7 py-3 rounded-xl font-bold text-sm tracking-wider uppercase cursor-pointer">
-                        NEXT: READY TO RACE →
+                        NEXT: READY TO RACE &rarr;
                     </button>
                 </div>
             </div>
@@ -398,7 +428,7 @@
             <div id="menu-page-4" class="hidden space-y-6 py-2">
                 <div class="text-center max-w-xl mx-auto">
                     <div class="inline-block px-3.5 py-1 rounded-full bg-[#00A19C]/20 border border-[#00F5E1]/50 text-[#00F5E1] text-xs font-bold uppercase mb-2">
-                        Step 4 • Starting Grid Ready
+                        Step 4 &bull; Starting Grid Ready
                     </div>
                     <h2 class="font-racing text-2xl sm:text-4xl font-black text-white uppercase">
                         READY FOR THE 5-LAP GP!
@@ -417,21 +447,23 @@
                     <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
                         <span class="text-[10px] uppercase tracking-widest text-slate-400 block">PLAYER 1</span>
                         <span id="summary-p1" class="font-racing font-bold text-sm text-white mt-1 block">FLNG_Racer1</span>
+                        <span id="summary-p1-pod" class="text-[11px] text-amber-300 font-semibold block">Pod: Upstream</span>
                         <span id="summary-p1-kart" class="text-[11px] text-[#00F5E1] block">FLNG Captain</span>
                     </div>
                     <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
                         <span class="text-[10px] uppercase tracking-widest text-slate-400 block">PLAYER 2 / RIVALS</span>
                         <span id="summary-p2" class="font-racing font-bold text-sm text-amber-300 mt-1 block">3 AI Drivers</span>
-                        <span id="summary-p2-kart" class="text-[11px] text-slate-400 block">5 Laps • Full Grid</span>
+                        <span id="summary-p2-pod" class="text-[11px] text-slate-400 block">5 Laps &bull; -100/Hit</span>
+                        <span id="summary-p2-kart" class="text-[11px] text-slate-400 block">Full Grid</span>
                     </div>
                 </div>
 
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-800">
                     <button id="btn-back-to-3" class="glass-panel font-racing w-full sm:w-auto px-5 py-3.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white uppercase cursor-pointer">
-                        ← BACK TO INSTRUCTIONS
+                        &larr; BACK TO INSTRUCTIONS
                     </button>
                     <button id="btn-spud-race" class="btn-arcade font-racing w-full sm:w-auto px-10 py-4 rounded-xl font-black text-lg tracking-wider uppercase cursor-pointer shadow-[0_0_25px_rgba(0,245,225,0.4)]">
-                        🏁 START 5-LAP RACE!
+                        START 5-LAP RACE!
                     </button>
                 </div>
             </div>
@@ -464,15 +496,20 @@
                         <div class="text-[10px] uppercase tracking-widest text-slate-400">TIME</div>
                         <div id="hud-time" class="font-racing text-base font-bold text-[#00F5E1] leading-none">00:00.0</div>
                     </div>
+                    <div class="h-8 w-[1px] bg-slate-700 hidden md:block"></div>
+                    <div class="hidden md:block">
+                        <div class="text-[10px] uppercase tracking-widest text-rose-400">HITS</div>
+                        <div id="hud-hits" class="font-racing text-base font-bold text-rose-400 leading-none">0 (-0)</div>
+                    </div>
                 </div>
 
                 <!-- Sound Toggle & Camera -->
                 <div class="pointer-events-auto flex gap-1.5">
                     <button id="btn-mute" title="Toggle Audio" class="glass-panel px-3 py-2 rounded-lg text-xs font-bold text-[#00F5E1] hover:border-[#00F5E1] transition cursor-pointer">
-                        🔊 SOUND ON
+                        SOUND ON
                     </button>
                     <button id="btn-cam" title="Switch Camera (C)" class="glass-panel px-3 py-2 rounded-lg text-xs font-bold text-[#D4DBE2] hover:border-[#00F5E1] transition cursor-pointer">
-                        🎥 CAMERA
+                        CAMERA
                     </button>
                 </div>
             </div>
@@ -484,7 +521,7 @@
                         <div class="hazard-border absolute top-0 left-0 right-0 h-1.5"></div>
                         <span class="text-[9px] font-bold text-[#00F5E1] uppercase tracking-wider">P1 ITEM [KEY: E]</span>
                         <div id="item-icon" class="text-2xl sm:text-3xl leading-none select-none my-1">🎁</div>
-                        <div id="item-name" class="text-[9px] sm:text-[10px] font-bold uppercase tracking-tighter text-white text-center px-1">DRIVE THRU 🎁</div>
+                        <div id="item-name" class="text-[9px] sm:text-[10px] font-bold uppercase tracking-tighter text-white text-center px-1">DRIVE THRU</div>
                         <div id="p1-item-hint" class="text-[8px] font-bold text-slate-400 uppercase mt-0.5">PRESS E / SPACE</div>
                     </div>
 
@@ -493,7 +530,7 @@
                         <div class="bg-amber-400 absolute top-0 left-0 right-0 h-1.5"></div>
                         <span class="text-[9px] font-bold text-amber-300 uppercase tracking-wider">P2 ITEM [ENTER]</span>
                         <div id="p2-item-icon" class="text-2xl sm:text-3xl leading-none select-none my-1">🎁</div>
-                        <div id="p2-item-name" class="text-[9px] sm:text-[10px] font-bold uppercase tracking-tighter text-white text-center px-1">DRIVE THRU 🎁</div>
+                        <div id="p2-item-name" class="text-[9px] sm:text-[10px] font-bold uppercase tracking-tighter text-white text-center px-1">DRIVE THRU</div>
                         <div id="p2-item-hint" class="text-[8px] font-bold text-amber-300/80 uppercase mt-0.5">PRESS ENTER or /</div>
                     </div>
                 </div>
@@ -540,14 +577,14 @@
             <!-- Left Touch Steering + Item Button -->
             <div class="pointer-events-auto flex flex-col gap-2">
                 <button id="touch-item" class="touch-btn px-4 py-2.5 rounded-xl font-racing text-xs font-bold text-[#00F5E1] uppercase shadow-lg">
-                    🚀 P1 USE ITEM (E / Q)
+                    P1 USE ITEM (E / Q)
                 </button>
                 <div class="flex gap-2">
                     <button id="touch-left" class="touch-btn w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-2xl font-bold text-[#D4DBE2]">
-                        ◀
+                        &lsaquo;
                     </button>
                     <button id="touch-right" class="touch-btn w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-2xl font-bold text-[#D4DBE2]">
-                        ▶
+                        &rsaquo;
                     </button>
                 </div>
             </div>
@@ -582,15 +619,12 @@
             <!-- Right Touch Pedals (Gas, Brake, Drift) -->
             <div class="pointer-events-auto flex gap-2 items-end">
                 <button id="touch-drift" class="touch-btn w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex flex-col items-center justify-center text-xs font-bold text-[#00F5E1]">
-                    <span>⚡</span>
                     <span>DRIFT</span>
                 </button>
                 <button id="touch-brake" class="touch-btn w-12 h-14 sm:w-14 sm:h-16 rounded-2xl flex flex-col items-center justify-center text-xs font-bold text-rose-400">
-                    <span>🛑</span>
                     <span>BACK</span>
                 </button>
                 <button id="touch-gas" class="touch-btn w-16 h-20 sm:w-20 sm:h-24 rounded-2xl flex flex-col items-center justify-center text-sm font-black text-[#00F5E1] border-[#00F5E1]">
-                    <span class="text-xl">🏎️</span>
                     <span>GO</span>
                 </button>
             </div>
@@ -602,7 +636,7 @@
         <div class="glass-panel rounded-2xl max-w-2xl w-full p-6 sm:p-8 border border-[#00A19C] text-center">
             <div class="hazard-border h-1.5 w-full rounded-full mb-5"></div>
             <div class="inline-block px-3 py-1 rounded-full bg-[#00A19C]/20 text-[#00F5E1] text-xs font-bold uppercase mb-2">
-                Race Complete • 5 Laps
+                Race Complete &bull; 5 Laps
             </div>
             <h2 id="results-title" class="font-racing text-3xl sm:text-4xl font-black text-white mb-2">
                 RACE FINISHED!
@@ -649,18 +683,27 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
                     <div>
                         <span class="text-[10px] font-bold uppercase tracking-widest text-[#00F5E1] block">CHAMPIONSHIP SCORE EARNED</span>
-                        <div id="res-earned-score" class="font-racing text-xl sm:text-2xl font-black text-white">0 PTS</div>
+                        <div id="res-earned-score" class="font-racing text-lg sm:text-xl font-black text-white">0 PTS</div>
                     </div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <input id="post-username-input" type="text" maxlength="16" placeholder="Update Username"
                             class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-bold focus:outline-none focus:border-[#00F5E1]" />
+                        <select id="post-pod-select"
+                            class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-bold focus:outline-none focus:border-[#00F5E1]">
+                            <option value="Upstream">Upstream</option>
+                            <option value="Plant">Plant</option>
+                            <option value="LMT">LMT</option>
+                            <option value="GLIP">GLIP</option>
+                            <option value="R+M">R+M</option>
+                            <option value="Others">Others</option>
+                        </select>
                         <button id="btn-save-score" class="px-3.5 py-1.5 rounded-lg bg-[#00A19C] hover:bg-[#00F5E1] hover:text-slate-950 text-white font-racing text-xs font-bold uppercase transition cursor-pointer">
-                            💾 SAVE SCORE
+                            SAVE SCORE
                         </button>
                     </div>
                 </div>
                 <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-racing font-bold uppercase text-amber-300">🏆 TOP OVERALL LEADERBOARD</span>
+                    <span class="text-xs font-racing font-bold uppercase text-amber-300">TOP OVERALL LEADERBOARD</span>
                     <span id="save-score-status" class="text-[11px] font-semibold text-[#00F5E1]">Score registered!</span>
                 </div>
                 <div id="results-leaderboard-list" class="space-y-1.5 max-h-36 overflow-y-auto pr-1 text-xs">
@@ -670,10 +713,10 @@
 
             <div class="flex flex-col sm:flex-row gap-3 justify-center">
                 <button id="btn-restart-race" class="btn-arcade font-racing px-6 py-3.5 rounded-xl font-bold uppercase tracking-wider cursor-pointer">
-                    🔄 PLAY AGAIN
+                    PLAY AGAIN
                 </button>
                 <button id="btn-change-kart" class="glass-panel font-racing px-6 py-3.5 rounded-xl text-[#00F5E1] font-bold uppercase tracking-wider hover:bg-slate-800 cursor-pointer">
-                    👤 CHANGE DRIVER
+                    CHANGE DRIVER
                 </button>
             </div>
         </div>
@@ -681,9 +724,11 @@
 
     <script>
         /********************************************************************
-         * 1. PETRONAS LNG DRIVERS, ROLE AVATARS & POWER-UP ITEMS
+         * 1. PETRONAS LNG DRIVERS, PODS, ROLE AVATARS & POWER-UP ITEMS
          ********************************************************************/
         const TOTAL_LAPS = 5;
+        const HIT_PENALTY_POINTS = 100;
+        const POD_OPTIONS = ['Upstream', 'Plant', 'LMT', 'GLIP', 'R+M', 'Others'];
 
         const KART_ROSTER = [
             {
@@ -691,9 +736,9 @@
                 name: 'FLNG Captain',
                 kartName: 'PFLNG Silver Arrow',
                 subtitle: 'All-Rounder',
-                color: 0xD4DBE2,       // Metallic Silver Arrow Body
-                accent: 0x00A19C,      // PETRONAS Emerald Green Wings
-                trim: 0x00F5E1,        // Neon Cyan Highlights
+                color: 0xD4DBE2,
+                accent: 0x00A19C,
+                trim: 0x00F5E1,
                 hex: '#00A19C',
                 desc: 'Commands the Floating LNG facility. Balanced top speed and smooth cornering.',
                 avatarSvg: `<svg viewBox="0 0 64 64" class="w-14 h-14"><circle cx="32" cy="32" r="30" fill="#101820" stroke="#00A19C" stroke-width="2"/><path d="M16 56 C16 44 48 44 48 56" fill="#00A19C"/><circle cx="32" cy="28" r="11" fill="#f1f5f9"/><path d="M19 25 C19 15 45 15 45 25 Z" fill="#00F5E1"/><rect x="17" y="24" width="30" height="3.5" rx="1.5" fill="#00A19C"/><rect x="24" y="29" width="16" height="4" rx="2" fill="#101820"/></svg>`,
@@ -707,9 +752,9 @@
                 name: 'Subsea Gas Diver',
                 kartName: 'Pipeline Emerald Jet',
                 subtitle: 'Top Speed',
-                color: 0x00A19C,       // Full PETRONAS Emerald Green Chassis
-                accent: 0x101820,      // Carbon Fiber Aero Wings
-                trim: 0x00F5E1,        // Neon Cyan Thrusters
+                color: 0x00A19C,
+                accent: 0x101820,
+                trim: 0x00F5E1,
                 hex: '#00F5E1',
                 desc: 'Inspects deepwater gas pipelines. Built for the highest straight-line speed.',
                 avatarSvg: `<svg viewBox="0 0 64 64" class="w-14 h-14"><circle cx="32" cy="32" r="30" fill="#101820" stroke="#00F5E1" stroke-width="2"/><path d="M16 56 C16 44 48 44 48 56" fill="#0f172a"/><circle cx="32" cy="27" r="13" fill="#00A19C"/><rect x="21" y="21" width="22" height="11" rx="5.5" fill="#00F5E1" stroke="#101820" stroke-width="2"/><circle cx="32" cy="35" r="3" fill="#101820"/></svg>`,
@@ -723,9 +768,9 @@
                 name: 'Gas Explorer',
                 kartName: 'Seismic Silver F1',
                 subtitle: 'Best Handling',
-                color: 0xC0C0C0,       // Chrome Silver Chassis
-                accent: 0x00F5E1,      // Cyan Wing
-                trim: 0x00A19C,        // Emerald Sidepods
+                color: 0xC0C0C0,
+                accent: 0x00F5E1,
+                trim: 0x00A19C,
                 hex: '#D4DBE2',
                 desc: 'Discovers offshore natural gas fields. Super responsive turning on tight corners.',
                 avatarSvg: `<svg viewBox="0 0 64 64" class="w-14 h-14"><circle cx="32" cy="32" r="30" fill="#101820" stroke="#D4DBE2" stroke-width="2"/><path d="M16 56 C16 44 48 44 48 56" fill="#334155"/><path d="M19 27 A13 13 0 0 1 45 27" fill="none" stroke="#00F5E1" stroke-width="3.5"/><circle cx="32" cy="28" r="10.5" fill="#f1f5f9"/><rect x="17" y="24" width="4" height="9" rx="2" fill="#00A19C"/><rect x="43" y="24" width="4" height="9" rx="2" fill="#00A19C"/><rect x="23" y="26" width="18" height="5" rx="2.5" fill="#00A19C"/></svg>`,
@@ -739,9 +784,9 @@
                 name: 'Cryo LNG Engineer',
                 kartName: 'Coolant Carbon F1',
                 subtitle: 'Fast Boost',
-                color: 0x101820,       // Matte Carbon Fiber Black
-                accent: 0x00A19C,      // Glowing PETRONAS Emerald Louvers
-                trim: 0xD4DBE2,        // Silver Twin LNG Tanks
+                color: 0x101820,
+                accent: 0x00A19C,
+                trim: 0xD4DBE2,
                 hex: '#38bdf8',
                 desc: 'Cools natural gas to -162°C liquid fuel. Blasts off with rapid acceleration.',
                 avatarSvg: `<svg viewBox="0 0 64 64" class="w-14 h-14"><circle cx="32" cy="32" r="30" fill="#101820" stroke="#38bdf8" stroke-width="2"/><path d="M16 56 C16 44 48 44 48 56" fill="#00A19C"/><circle cx="32" cy="27" r="13" fill="#1e293b" stroke="#00A19C" stroke-width="1.5"/><path d="M21 24 L43 24 L40 31 L24 31 Z" fill="#00F5E1"/><path d="M26 16 L38 16" stroke="#D4DBE2" stroke-width="2.5" stroke-linecap="round"/></svg>`,
@@ -753,36 +798,11 @@
         ];
 
         const UPSTREAM_ITEMS = [
-            {
-                id: 'condensate',
-                name: 'CLEAN GAS BOOST',
-                icon: '🔥',
-                comment: '🔥 CLEAN GAS BOOST! FULL SPEED AHEAD!'
-            },
-            {
-                id: 'drillbit',
-                name: 'CRYO ROCKET',
-                icon: '🚀',
-                comment: '🚀 LAUNCHED HOMING CRYO ROCKET!'
-            },
-            {
-                id: 'crude',
-                name: 'CRYO FROST PATCH',
-                icon: '❄️',
-                comment: '❄️ DROPPED A -162°C CRYO FROST PATCH!'
-            },
-            {
-                id: 'seismic',
-                name: 'SONAR PULSE',
-                icon: '📡',
-                comment: '📡 SONAR PULSE! RIVALS SLOWED DOWN!'
-            },
-            {
-                id: 'bop',
-                name: 'TANK DOME SHIELD',
-                icon: '🛡️',
-                comment: '🛡️ LNG TANK DOME SHIELD! INVINCIBLE!'
-            }
+            { id: 'condensate', name: 'CLEAN GAS BOOST', icon: '🔥', comment: 'CLEAN GAS BOOST! FULL SPEED AHEAD!' },
+            { id: 'drillbit', name: 'CRYO ROCKET', icon: '🚀', comment: 'LAUNCHED HOMING CRYO ROCKET!' },
+            { id: 'crude', name: 'CRYO FROST PATCH', icon: '❄️', comment: 'DROPPED A -162°C CRYO FROST PATCH!' },
+            { id: 'seismic', name: 'SONAR PULSE', icon: '📡', comment: 'SONAR PULSE! RIVALS SLOWED DOWN!' },
+            { id: 'bop', name: 'TANK DOME SHIELD', icon: '🛡️', comment: 'LNG TANK DOME SHIELD! INVINCIBLE!' }
         ];
 
         /********************************************************************
@@ -810,7 +830,6 @@
                 if (!AudioCtx) return;
                 this.ctx = new AudioCtx();
 
-                // Arcade Kart Engine + Turbo Harmonic
                 this.engineOsc = this.ctx.createOscillator();
                 this.turboOsc = this.ctx.createOscillator();
                 this.engineGain = this.ctx.createGain();
@@ -836,7 +855,6 @@
                 this.turboOsc.start();
             }
 
-            // Play a single synthesized musical note
             playNote(freq, startTime, duration, type = 'square', vol = 0.08, slideTo = null) {
                 if (!this.ctx || this.muted || freq <= 0) return;
                 const osc = this.ctx.createOscillator();
@@ -854,28 +872,23 @@
                 osc.stop(startTime + duration);
             }
 
-            // Upbeat Mario Kart Circuit Style Chiptune BGM Loop
             startBGM() {
                 this.init();
                 this.stopBGM();
                 this.bgmStep = 0;
 
-                // Cheerful syncopated Mario Kart circuit lead melody (in Hz)
                 const circuitLead = [
                     523.25, 0, 659.25, 783.99, 1046.50, 0, 783.99, 659.25,
                     587.33, 659.25, 698.46, 783.99, 659.25, 0, 523.25, 0,
                     587.33, 0, 698.46, 880.00, 1174.66, 0, 987.77, 783.99,
                     880.00, 783.99, 698.46, 659.25, 587.33, 659.25, 783.99, 0
                 ];
-                // Bouncy octave bassline
                 const circuitBass = [
                     130.81, 261.63, 130.81, 261.63, 164.81, 329.63, 196.00, 392.00,
                     146.83, 293.66, 174.61, 349.23, 130.81, 261.63, 196.00, 392.00,
                     146.83, 293.66, 146.83, 293.66, 174.61, 349.23, 220.00, 440.00,
                     196.00, 392.00, 174.61, 349.23, 146.83, 293.66, 196.00, 392.00
                 ];
-
-                // Iconic Super-Star / Invincibility fast riff when Energy Shield is active
                 const starLead = [
                     698.46, 698.46, 698.46, 0, 698.46, 0, 698.46, 659.25,
                     659.25, 659.25, 0, 659.25, 0, 659.25, 587.33, 659.25
@@ -884,7 +897,7 @@
                 const tick = () => {
                     if (!this.ctx || this.muted) return;
                     const now = this.ctx.currentTime;
-                    const pitchMult = this.isFinalLap ? 1.12 : 1.0; // Speed/pitch up on Final Lap!
+                    const pitchMult = this.isFinalLap ? 1.12 : 1.0;
                     const stepDur = this.isFinalLap ? 0.115 : 0.135;
 
                     if (this.isShieldMusic) {
@@ -901,7 +914,6 @@
 
                         if (leadFreq > 0) {
                             this.playNote(leadFreq, now, stepDur * 0.9, 'square', 0.055);
-                            // Harmony third
                             this.playNote(leadFreq * 1.25, now, stepDur * 0.8, 'triangle', 0.03);
                         }
                         if (bassFreq > 0) {
@@ -948,7 +960,6 @@
                 this.playNote(freq, this.ctx.currentTime, duration, type, vol, Math.max(20, endFreq));
             }
 
-            // Classic Mario Kart Lakitu Countdown: 3 (440Hz), 2 (440Hz), 1 (440Hz), GO! (880Hz)
             playCountdown(isGo) {
                 if (!this.ctx || this.muted) return;
                 const now = this.ctx.currentTime;
@@ -960,7 +971,6 @@
                 }
             }
 
-            // Mario Kart Item Box Rapid Musical Roulette Cycling Arpeggio
             playRouletteTick() {
                 if (!this.ctx || this.muted) return;
                 const notes = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77, 1046.50];
@@ -968,7 +978,6 @@
                 this.playNote(f, this.ctx.currentTime, 0.065, 'square', 0.09);
             }
 
-            // Mario Kart Item Locked Double-Ding Chime
             playItemLock() {
                 if (!this.ctx || this.muted) return;
                 const now = this.ctx.currentTime;
@@ -976,7 +985,6 @@
                 this.playNote(1046.50, now + 0.09, 0.26, 'square', 0.14);
             }
 
-            // Mushroom / Dash Panel Rising Arpeggio Whoosh
             playBoostRoar() {
                 if (!this.ctx || this.muted) return;
                 const now = this.ctx.currentTime;
@@ -986,7 +994,6 @@
                 });
             }
 
-            // POW / Lightning / Shockwave Drop Sound
             playSeismicThump() {
                 if (!this.ctx || this.muted) return;
                 const now = this.ctx.currentTime;
@@ -994,7 +1001,6 @@
                 this.playNote(659.25, now + 0.12, 0.45, 'sawtooth', 0.18, 55);
             }
 
-            // Classic Banana Peel / Oil Slip Wobble
             playSpinout() {
                 if (!this.ctx || this.muted) return;
                 const now = this.ctx.currentTime;
@@ -1004,7 +1010,12 @@
                 });
             }
 
-            // Mario Kart Lap & Final Lap Fanfare Brass Trumpet Chime
+            playHitPenalty() {
+                if (!this.ctx || this.muted) return;
+                const now = this.ctx.currentTime;
+                this.playNote(240, now, 0.14, 'sawtooth', 0.14, 75);
+            }
+
             playLapChime(isFinal = false) {
                 if (!this.ctx || this.muted) return;
                 const now = this.ctx.currentTime;
@@ -1020,7 +1031,6 @@
                 });
             }
 
-            // Podium Finish Victory Fanfare
             playVictoryFanfare() {
                 if (!this.ctx || this.muted) return;
                 const now = this.ctx.currentTime;
@@ -1054,20 +1064,19 @@
         let trackTangents = [];
         let trackNormals = [];
 
-        // Closed circuit control points spanning Offshore Platform, Subsea Pipeline Bridge, and Onshore Seismic Desert/Jungle
         const CONTROL_POINTS = [
-            new THREE.Vector3(0, 6, -150),      // 0: Offshore Main Drilling Deck (Start/Finish)
-            new THREE.Vector3(95, 6, -150),     // 1: Helipad Turn
-            new THREE.Vector3(165, 4, -90),     // 2: Flare Tower East Deck
-            new THREE.Vector3(195, 1.5, 5),     // 3: Subsea Pipeline Causeway Entry
-            new THREE.Vector3(160, 1.5, 115),   // 4: Deepwater Riser Bend
-            new THREE.Vector3(65, 2.5, 165),    // 5: Landfall Terminal Transition
-            new THREE.Vector3(-45, 5.5, 150),   // 6: Onshore Nodding Donkey Field Entry
-            new THREE.Vector3(-140, 8.5, 175),  // 7: Seismic Desert Ridge
-            new THREE.Vector3(-210, 5.0, 95),   // 8: Jungle Wellhead Hairpin
-            new THREE.Vector3(-190, 2.5, -15),  // 9: Tank Battery Straight
-            new THREE.Vector3(-125, 2.0, -95),  // 10: Subsea Manifold Bridge Return
-            new THREE.Vector3(-65, 6.0, -150)   // 11: Ramp onto Offshore Platform Deck
+            new THREE.Vector3(0, 6, -150),
+            new THREE.Vector3(95, 6, -150),
+            new THREE.Vector3(165, 4, -90),
+            new THREE.Vector3(195, 1.5, 5),
+            new THREE.Vector3(160, 1.5, 115),
+            new THREE.Vector3(65, 2.5, 165),
+            new THREE.Vector3(-45, 5.5, 150),
+            new THREE.Vector3(-140, 8.5, 175),
+            new THREE.Vector3(-210, 5.0, 95),
+            new THREE.Vector3(-190, 2.5, -15),
+            new THREE.Vector3(-125, 2.0, -95),
+            new THREE.Vector3(-65, 6.0, -150)
         ];
 
         function initTrackSpline() {
@@ -1088,13 +1097,11 @@
             }
         }
 
-        // Fast closest-spline-point query for karts & projectiles
         function getClosestTrackInfo(pos, hintIndex = -1) {
             let bestIdx = 0;
             let bestDistSq = Infinity;
 
             if (hintIndex >= 0) {
-                // Search local window around hint for O(1) speed
                 const windowSize = 35;
                 for (let offset = -windowSize; offset <= windowSize; offset++) {
                     const idx = (hintIndex + offset + TRACK_SAMPLES) % TRACK_SAMPLES;
@@ -1161,7 +1168,6 @@
             const sq = 16;
             for (let y = 0; y < 64; y += sq) {
                 for (let x = 0; x < 256; x += sq) {
-                    // PETRONAS Emerald Green & Carbon Black Checkered Flag
                     ctx.fillStyle = ((x / sq + y / sq) % 2 === 0) ? '#00A19C' : '#101820';
                     ctx.fillRect(x, y, sq, sq);
                 }
@@ -1187,7 +1193,6 @@
             camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.5, 900);
             cameraP2 = new THREE.PerspectiveCamera(62, (window.innerWidth * 0.5) / window.innerHeight, 0.5, 900);
 
-            // Lights
             const hemiLight = new THREE.HemisphereLight(0xffe6b3, 0x0f172a, 0.85);
             scene.add(hemiLight);
 
@@ -1216,7 +1221,6 @@
         }
 
         function buildOceanAndOnshoreIsland() {
-            // Animated Deepwater Ocean Plane
             const waterGeo = new THREE.PlaneGeometry(1400, 1400, 48, 48);
             waterGeo.rotateX(-Math.PI / 2);
             const waterMat = new THREE.MeshPhongMaterial({
@@ -1232,7 +1236,6 @@
             scene.add(water);
             animatedProps.waterMesh = water;
 
-            // Onshore Desert / Shale Basin Island Terrain (Southwest quadrant)
             const islandGroup = new THREE.Group();
             const desertMat = new THREE.MeshLambertMaterial({ color: 0xb45309 });
             const duneGeo = new THREE.CylinderGeometry(165, 195, 7, 24);
@@ -1241,7 +1244,6 @@
             duneMesh.receiveShadow = true;
             islandGroup.add(duneMesh);
 
-            // Secondary Mesa Hills & Jungle Trees on the onshore basin
             const mesaPositions = [
                 [-140, 6, 125, 28, 18],
                 [-255, 8, 110, 35, 26],
@@ -1256,7 +1258,6 @@
                 islandGroup.add(m);
             });
 
-            // Jungle Palms / Trees around Onshore Lease
             const trunkMat = new THREE.MeshLambertMaterial({ color: 0x5c4033 });
             const leafMat = new THREE.MeshLambertMaterial({ color: 0x15803d });
             const treeCoords = [
@@ -1298,7 +1299,6 @@
 
                 positions.push(pL.x, pL.y, pL.z, pR.x, pR.y, pR.z);
 
-                // Color road surface by sector: Dark Carbon Asphalt with subtle lane contrast
                 let cRoad;
                 if (u < 0.24 || u > 0.90) {
                     cRoad = (i % 2 === 0) ? new THREE.Color(0x1e293b) : new THREE.Color(0x16202e);
@@ -1309,7 +1309,6 @@
                 }
                 colors.push(cRoad.r, cRoad.g, cRoad.b, cRoad.r, cRoad.g, cRoad.b);
 
-                // PETRONAS Emerald Green (#00A19C) & Metallic Silver (#D4DBE2) F1 Apex Curbs
                 const cOuterL = new THREE.Vector3().copy(pt).addScaledVector(right, -(TRACK_HALF_WIDTH + 1.8));
                 const cOuterR = new THREE.Vector3().copy(pt).addScaledVector(right, (TRACK_HALF_WIDTH + 1.8));
                 curbLPos.push(cOuterL.x, cOuterL.y + 0.9, cOuterL.z, pL.x, pL.y + 0.9, pL.z);
@@ -1339,7 +1338,6 @@
             roadMesh.receiveShadow = true;
             scene.add(roadMesh);
 
-            // Build Left & Right Safety Curbs
             curbLeftGeo.setAttribute('position', new THREE.Float32BufferAttribute(curbLPos, 3));
             curbLeftGeo.setAttribute('color', new THREE.Float32BufferAttribute(curbColors, 3));
             curbLeftGeo.setIndex(curbIndices);
@@ -1354,7 +1352,6 @@
             scene.add(new THREE.Mesh(curbLeftGeo, curbMat));
             scene.add(new THREE.Mesh(curbRightGeo, curbMat));
 
-            // PETRONAS Emerald & Silver Subsea Pipeline Support Legs along offshore & bridge sections
             const legMat = new THREE.MeshLambertMaterial({ color: 0x00A19C });
             for (let i = 0; i < TRACK_SAMPLES; i += 14) {
                 const u = i / TRACK_SAMPLES;
@@ -1370,7 +1367,6 @@
                 }
             }
 
-            // Start / Finish Drilling Rig Gantry Banner at index 0
             buildStartGantry(trackPoints[0], trackTangents[0], trackNormals[0]);
         }
 
@@ -1381,7 +1377,6 @@
             const pL = new THREE.Vector3().copy(pt).addScaledVector(right, -(TRACK_HALF_WIDTH + 1));
             const pR = new THREE.Vector3().copy(pt).addScaledVector(right, (TRACK_HALF_WIDTH + 1));
 
-            // Twin-Tower inspired pinnacle gantry pillars on either side of the start line
             const postGeo = new THREE.CylinderGeometry(1.4, 2.0, 20, 8);
             const postL = new THREE.Mesh(postGeo, pillarMat);
             postL.position.copy(pL).add(new THREE.Vector3(0, 10, 0));
@@ -1394,7 +1389,6 @@
             spireR.position.copy(pR).add(new THREE.Vector3(0, 23, 0));
             gantry.add(postL, spireL, postR, spireR);
 
-            // Overhead Skybridge Truss with PETRONAS Checkered Texture
             const checkerTex = createCheckerTexture();
             const bannerMat = new THREE.MeshBasicMaterial({ map: checkerTex });
             const span = (TRACK_HALF_WIDTH + 1) * 2;
@@ -1404,13 +1398,11 @@
             beam.rotation.y = angle + Math.PI / 2;
             gantry.add(beam);
 
-            // F1 Starting Grid Lights Bar
             const lightBar = new THREE.Mesh(new THREE.BoxGeometry(14, 1.2, 1.2), new THREE.MeshBasicMaterial({ color: 0x00F5E1 }));
             lightBar.position.copy(pt).add(new THREE.Vector3(0, 14.0, 0));
             lightBar.rotation.y = angle + Math.PI / 2;
             gantry.add(lightBar);
 
-            // Checkered Start Line Strip on Road
             const strip = new THREE.Mesh(
                 new THREE.PlaneGeometry(TRACK_HALF_WIDTH * 2, 4.5),
                 bannerMat
@@ -1424,18 +1416,15 @@
         }
 
         function buildOffshorePlatformProps() {
-            // 1. Giant Offshore Central Processing Platform, Derrick & Helipad
             const rigGroup = new THREE.Group();
             const steelMat = new THREE.MeshLambertMaterial({ color: 0x64748b });
             const tealMat = new THREE.MeshLambertMaterial({ color: 0x00A19C });
             const silverMat = new THREE.MeshPhongMaterial({ color: 0xD4DBE2, shininess: 80 });
 
-            // Platform Jacket Base
             const deck = new THREE.Mesh(new THREE.BoxGeometry(70, 5, 50), steelMat);
             deck.position.set(45, 2, -195);
             rigGroup.add(deck);
 
-            // Twin-Pinnacle Inspired Offshore Derrick Towers
             const derrickL = new THREE.Mesh(new THREE.ConeGeometry(9, 58, 8), silverMat);
             derrickL.position.set(25, 33, -195);
             const derrickR = new THREE.Mesh(new THREE.ConeGeometry(9, 58, 8), silverMat);
@@ -1444,7 +1433,6 @@
             skyBridge.position.set(36.5, 28, -195);
             rigGroup.add(derrickL, derrickR, skyBridge);
 
-            // Helipad with PETRONAS Emerald Ring marking
             const helipad = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 1.5, 16), steelMat);
             helipad.position.set(78, 6, -190);
             const hCircle = new THREE.Mesh(new THREE.RingGeometry(9, 10.8, 24), new THREE.MeshBasicMaterial({ color: 0x00F5E1, side: THREE.DoubleSide }));
@@ -1452,7 +1440,6 @@
             hCircle.position.set(78, 6.85, -190);
             rigGroup.add(helipad, hCircle);
 
-            // Floating LNG (PFLNG) Hull & Spherical Moss Cryo-Tanks docked alongside platform
             const flngHull = new THREE.Mesh(new THREE.BoxGeometry(95, 9, 24), new THREE.MeshLambertMaterial({ color: 0x00A19C }));
             flngHull.position.set(-45, 1, -210);
             rigGroup.add(flngHull);
@@ -1464,7 +1451,6 @@
 
             scene.add(rigGroup);
 
-            // 2. Flare Towers shooting dynamic fire particles
             const flareLocations = [
                 new THREE.Vector3(135, 0, -175),
                 new THREE.Vector3(215, 0, -65),
@@ -1480,7 +1466,6 @@
                 tip.position.set(loc.x, 41, loc.z);
                 scene.add(tip);
 
-                // Create rising fire particles at flare tip
                 for (let p = 0; p < 8; p++) {
                     const pMat = new THREE.MeshBasicMaterial({
                         color: p % 2 === 0 ? 0xff6b00 : 0xfacc15
@@ -1500,7 +1485,6 @@
         }
 
         function buildOnshorePumpjackProps() {
-            // 1. White & Teal Cryogenic LNG Storage Domes at the Onshore LNG Liquefaction Terminal
             const tankDomeMat = new THREE.MeshPhongMaterial({ color: 0xf8fafc, shininess: 70 });
             const tankBandMat = new THREE.MeshLambertMaterial({ color: 0x00A19C });
             const lngTankCoords = [
@@ -1521,7 +1505,6 @@
                 scene.add(tankGroup);
             });
 
-            // 2. Gas Field Compressor Units in the Onshore Basin
             const pumpLocations = [
                 { x: -75, y: 3, z: 120, rot: 0.4 },
                 { x: -155, y: 4, z: 125, rot: -0.8 },
@@ -1539,12 +1522,10 @@
                 group.position.set(cfg.x, cfg.y, cfg.z);
                 group.rotation.y = cfg.rot;
 
-                // A-frame Sampson Post
                 const post = new THREE.Mesh(new THREE.ConeGeometry(4.5, 13, 4), baseMat);
                 post.position.y = 6.5;
                 group.add(post);
 
-                // Pivoting Walking Beam + Horsehead
                 const pivot = new THREE.Group();
                 pivot.position.set(0, 12.5, 0);
 
@@ -1571,7 +1552,6 @@
         }
 
         function buildBoostZonesAndItemCrates() {
-            // 1. High-Pressure Primax DRS Boost Pads along the track
             const boostIndices = [28, 105, 185, 265, 345, 415];
             const padMat = new THREE.MeshBasicMaterial({
                 color: 0x00A19C,
@@ -1611,7 +1591,6 @@
                 });
             });
 
-            // 2. Subsea Supply Crates ("? Item Boxes") in PETRONAS Emerald & Neon Cyan
             const crateClusters = [52, 138, 222, 310, 392];
             const crateGeo = new THREE.OctahedronGeometry(2.3, 0);
 
@@ -1632,7 +1611,6 @@
                     const mesh = new THREE.Mesh(crateGeo, mat);
                     mesh.position.copy(cPos);
 
-                    // Wireframe cage around subsea crate
                     const wire = new THREE.Mesh(
                         new THREE.BoxGeometry(3.1, 3.1, 3.1),
                         new THREE.MeshBasicMaterial({ color: 0x00F5E1, wireframe: true })
@@ -1649,7 +1627,6 @@
                 });
             });
 
-            // 3. Seismic Shockwave Expanding Ring Effect (hidden until triggered)
             const ringGeo = new THREE.RingGeometry(2, 5, 36);
             ringGeo.rotateX(-Math.PI / 2);
             const ringMat = new THREE.MeshBasicMaterial({
@@ -1669,7 +1646,6 @@
         function createKartMesh(kartSpec) {
             const root = new THREE.Group();
 
-            // Core PETRONAS F1 Materials
             const bodyMat = new THREE.MeshPhongMaterial({ color: kartSpec.color, shininess: 110, specular: 0xffffff });
             const accentMat = new THREE.MeshPhongMaterial({ color: kartSpec.accent, shininess: 90 });
             const trimMat = new THREE.MeshBasicMaterial({ color: kartSpec.trim || 0x00F5E1 });
@@ -1677,7 +1653,6 @@
             const tireMat = new THREE.MeshPhongMaterial({ color: 0x141a22, shininess: 30 });
             const chromeMat = new THREE.MeshPhongMaterial({ color: 0xD4DBE2, shininess: 120 });
 
-            // 1. Sleek F1 Monocoque Central Tub & Floor Underbody Plank
             const floorPlank = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.22, 6.2), carbonMat);
             floorPlank.position.set(0, 0.42, 0.1);
             root.add(floorPlank);
@@ -1687,14 +1662,12 @@
             monocoque.castShadow = true;
             root.add(monocoque);
 
-            // 2. Aerodynamic Sloping F1 Nose Cone
             const noseCone = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.68, 2.5, 8), bodyMat);
             noseCone.rotation.x = Math.PI / 2;
             noseCone.position.set(0, 0.72, 2.75);
             noseCone.castShadow = true;
             root.add(noseCone);
 
-            // 3. Multi-Element F1 Front Wing + Endplates
             const frontWingMain = new THREE.Mesh(new THREE.BoxGeometry(3.9, 0.16, 0.85), carbonMat);
             frontWingMain.position.set(0, 0.45, 3.85);
             const frontWingFlap = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.12, 0.45), accentMat);
@@ -1708,7 +1681,6 @@
             fwEndR.position.set(1.95, 0.62, 3.8);
             root.add(frontWingMain, frontWingFlap, fwEndL, fwEndR);
 
-            // 4. Sculpted Sidepods with PETRONAS Emerald Flow Stripes
             const sidepodGeo = new THREE.BoxGeometry(0.95, 0.72, 2.75);
             const sidepodL = new THREE.Mesh(sidepodGeo, bodyMat);
             sidepodL.position.set(-1.12, 0.84, -0.25);
@@ -1716,7 +1688,6 @@
             sidepodR.position.set(1.12, 0.84, -0.25);
             root.add(sidepodL, sidepodR);
 
-            // Glowing PETRONAS Teal/Cyan Livery Stripe along sidepods
             const stripeGeo = new THREE.BoxGeometry(1.02, 0.22, 2.8);
             const stripeL = new THREE.Mesh(stripeGeo, accentMat);
             stripeL.position.set(-1.12, 0.92, -0.25);
@@ -1724,14 +1695,12 @@
             stripeR.position.set(1.12, 0.92, -0.25);
             root.add(stripeL, stripeR);
 
-            // 5. Overhead Airbox Intake & Engine Cover Shark Fin
             const airbox = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.55, 1.15, 8), bodyMat);
             airbox.position.set(0, 1.72, -0.85);
             const sharkFin = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.85, 1.85), accentMat);
             sharkFin.position.set(0, 1.75, -1.75);
             root.add(airbox, sharkFin);
 
-            // 6. High-Downforce F1 Rear Wing with DRS Flap & Endplates
             const rwEndplateGeo = new THREE.BoxGeometry(0.15, 1.35, 1.25);
             const rwEndL = new THREE.Mesh(rwEndplateGeo, carbonMat);
             rwEndL.position.set(-1.55, 1.75, -2.85);
@@ -1745,7 +1714,6 @@
             rwDrsFlap.rotation.x = 0.25;
             root.add(rwEndL, rwEndR, rwMainPlane, rwDrsFlap);
 
-            // 7. F1 Cockpit, Driver Helmet & Halo Titanium Protection Bar
             const driverHelmet = new THREE.Mesh(
                 new THREE.SphereGeometry(0.42, 12, 12),
                 new THREE.MeshPhongMaterial({ color: 0x00A19C, shininess: 100 })
@@ -1758,7 +1726,6 @@
             visor.position.set(0, 1.52, 0.15);
             root.add(driverHelmet, visor);
 
-            // Curved F1 Halo Bar
             const haloRing = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.08, 8, 16, Math.PI), carbonMat);
             haloRing.rotation.x = Math.PI / 2 + 0.15;
             haloRing.position.set(0, 1.55, -0.05);
@@ -1767,7 +1734,6 @@
             haloPillar.rotation.x = -0.35;
             root.add(haloRing, haloPillar);
 
-            // 8. Wide Pirelli-Style Slick F1 Tires with PETRONAS Emerald Wheel Rim Stripes
             const wheelGeo = new THREE.CylinderGeometry(0.85, 0.85, 1.05, 16);
             wheelGeo.rotateZ(Math.PI / 2);
             const rimRingGeo = new THREE.RingGeometry(0.45, 0.62, 16);
@@ -1782,7 +1748,6 @@
                 const tire = new THREE.Mesh(wheelGeo, tireMat);
                 wGroup.add(tire);
 
-                // Outer PETRONAS Teal Wheel Rim Stripe
                 const rim = new THREE.Mesh(rimRingGeo, trimMat);
                 const sign = Math.sign(wx);
                 rim.rotation.y = sign > 0 ? Math.PI / 2 : -Math.PI / 2;
@@ -1791,16 +1756,13 @@
                 root.add(wGroup);
             });
 
-            // 9. Distinct Upstream-F1 Hybrid Role Tech per Kart Spec
             if (kartSpec.id === 'w15_wildcat') {
-                // Spinning PDC Rotary Diamond Drill Cone integrated at tip of F1 nose
                 const drillNose = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.45, 8), chromeMat);
                 drillNose.rotation.x = Math.PI / 2;
                 drillNose.position.set(0, 0.68, 4.45);
                 root.add(drillNose);
                 animatedProps.drillCones.push(drillNose);
             } else if (kartSpec.id === 'primax_aero') {
-                // Dual Subsea Hydro-Thruster Pods flanking the sidepods
                 const podGeo = new THREE.CylinderGeometry(0.32, 0.38, 3.0, 10);
                 podGeo.rotateX(Math.PI / 2);
                 const podL = new THREE.Mesh(podGeo, trimMat);
@@ -1809,12 +1771,10 @@
                 podR.position.set(1.55, 1.25, -0.3);
                 root.add(podL, podR);
             } else if (kartSpec.id === 'seismic_arrow') {
-                // Front-Wing 3D Acoustic Seismic Wave Emitter Dish
                 const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.22, 12), trimMat);
                 dish.position.set(0, 0.78, 3.75);
                 root.add(dish);
             } else if (kartSpec.id === 'flng_apex') {
-                // Twin Pressurized LNG Cryo-Tanks mounted behind airbox
                 const tankGeo = new THREE.CylinderGeometry(0.28, 0.28, 2.2, 10);
                 tankGeo.rotateX(Math.PI / 2);
                 const tankL = new THREE.Mesh(tankGeo, chromeMat);
@@ -1824,7 +1784,6 @@
                 root.add(tankL, tankR);
             }
 
-            // 10. Twin Rear Diffuser Primax Flare Flames (Visible during DRS/Boosts)
             const flameGeo = new THREE.ConeGeometry(0.55, 2.8, 8);
             flameGeo.rotateX(-Math.PI / 2);
             const flameMat = new THREE.MeshBasicMaterial({ color: 0x00F5E1 });
@@ -1836,7 +1795,6 @@
             flameR.visible = false;
             root.add(flameL, flameR);
 
-            // Blowout Preventer (BOP) Invincibility Shield Dome in PETRONAS Emerald
             const shieldGeo = new THREE.SphereGeometry(4.0, 16, 12);
             const shieldMat = new THREE.MeshBasicMaterial({
                 color: 0x00F5E1,
@@ -1849,7 +1807,6 @@
             shieldMesh.visible = false;
             root.add(shieldMesh);
 
-            // Drift Spark Octahedrons at Rear F1 Tires
             const sparkMat = new THREE.MeshBasicMaterial({ color: 0x00A19C });
             const sparkL = new THREE.Mesh(new THREE.OctahedronGeometry(0.55, 0), sparkMat);
             sparkL.position.set(-2.0, 0.5, -2.3);
@@ -1869,13 +1826,13 @@
         }
 
         /********************************************************************
-         * 6. RACE STATE, AI KARTS, ITEMS & GAMEPLAY PHYSICS
+         * 6. RACE STATE, AI KARTS, ITEMS & SCORING WITH -100 HIT PENALTY
          ********************************************************************/
         let selectedKartIndex = 0;
         let selectedP2KartIndex = 1;
-        let numPlayers = 1; // 1: Single Player, 2: Split-Screen Multiplayer
-        let gameState = 'MENU'; // MENU | COUNTDOWN | RACING | FINISHED
-        let cameraMode = 0; // 0: Chase, 1: Close Action
+        let numPlayers = 1;
+        let gameState = 'MENU';
+        let cameraMode = 0;
         let raceTimer = 0;
         let countdownTimer = 0;
         let lastCountdownBeep = 4;
@@ -1887,23 +1844,32 @@
         let activeOilSlicks = [];
         let seismicPulseTimer = 0;
         let player1Username = 'FLNG_Racer1';
+        let player1Pod = 'Upstream';
         let player2Username = 'Cryo_Racer2';
+        let player2Pod = 'Plant';
         let lastEarnedP1Score = 0;
 
-        // Calculate Overall Score from Finishing Rank (1st-4th) and 5-Lap Completion Time
-        function calculateOverallScore(rank, finishSeconds) {
+        // Calculate Overall Score from Rank + Speed Bonus - (-100 per hit), floored at 0
+        function calculateOverallScore(rank, finishSeconds, penaltyPoints = 0) {
             const rankPoints = [1000, 750, 550, 400][rank - 1] || 350;
-            // Target benchmark for 5 laps is ~240 seconds; faster times earn up to +900 speed bonus points
             const timeBonus = Math.max(100, Math.round((240 - finishSeconds) * 8));
-            return rankPoints + timeBonus;
+            return Math.max(0, rankPoints + timeBonus - (penaltyPoints || 0));
         }
 
-        // Separate control states so P1 (WASD + Touch) and P2 (Arrow Keys) can play together or solo
+        function applyHitPenalty(kart, reasonLabel) {
+            if (!kart || kart.shieldTimer > 0) return;
+            kart.hitCount = (kart.hitCount || 0) + 1;
+            kart.penaltyPoints = (kart.penaltyPoints || 0) + HIT_PENALTY_POINTS;
+            if (kart.isHuman) {
+                sfx.playHitPenalty();
+                setCommentary(`${kart.playerLabel}: HIT ${reasonLabel}! -${HIT_PENALTY_POINTS} PTS (Total hits: ${kart.hitCount})`);
+            }
+        }
+
         const keysP1 = { up: false, down: false, left: false, right: false, drift: false };
         const keysP2 = { up: false, down: false, left: false, right: false, drift: false };
 
         function createRacers() {
-            // Clear existing karts & hazards from scene
             karts.forEach(k => scene.remove(k.visual.group));
             activeProjectiles.forEach(p => scene.remove(p.mesh));
             activeOilSlicks.forEach(s => scene.remove(s.mesh));
@@ -1913,7 +1879,6 @@
             playerKart = null;
             player2Kart = null;
 
-            // Build 4 racers: P1, P2 (if 2P mode), and remaining AI rigs
             let orderedSpecs = [];
             if (numPlayers === 2) {
                 if (selectedP2KartIndex === selectedKartIndex) {
@@ -1930,12 +1895,13 @@
                 ];
             }
 
-            const startIdx = TRACK_SAMPLES - 8; // Just behind start line
+            const startIdx = TRACK_SAMPLES - 8;
             orderedSpecs.forEach((spec, idx) => {
                 const isPlayer1 = idx === 0;
                 const isPlayer2 = numPlayers === 2 && idx === 1;
                 const isHuman = isPlayer1 || isPlayer2;
                 const customLabel = isPlayer1 ? player1Username : (isPlayer2 ? player2Username : spec.name);
+                const customPod = isPlayer1 ? player1Pod : (isPlayer2 ? player2Pod : 'Upstream');
 
                 const spIdx = (startIdx - idx * 3 + TRACK_SAMPLES) % TRACK_SAMPLES;
                 const pt = trackPoints[spIdx];
@@ -1956,12 +1922,13 @@
                     isHuman: isHuman,
                     playerLabel: isPlayer1 ? 'P1' : (isPlayer2 ? 'P2' : 'AI'),
                     driverUsername: customLabel,
+                    pod: customPod,
                     spec,
                     visual,
                     position: startPos.clone(),
                     heading,
                     speed: 0,
-                    steerAngle: 0, // Smoothed steering state for crisp handling
+                    steerAngle: 0,
                     trackIndex: spIdx,
                     u: spIdx / TRACK_SAMPLES,
                     lastU: spIdx / TRACK_SAMPLES,
@@ -1972,6 +1939,12 @@
                     rank: idx + 1,
                     finished: false,
                     finishTime: 0,
+
+                    // Hit penalty tracking
+                    hitCount: 0,
+                    penaltyPoints: 0,
+                    wallHitCooldown: 0,
+                    bumpCooldown: 0,
 
                     // Drift & Hop state
                     isDrifting: false,
@@ -1987,7 +1960,6 @@
                     spinoutTimer: 0,
                     seismicSlowTimer: 0,
 
-                    // AI pathing parameters
                     aiTargetOffset: (Math.random() - 0.5) * 14,
                     aiItemDelay: 1.5
                 };
@@ -2025,7 +1997,7 @@
                     iconEl.textContent = kart.heldItem.icon;
                     nameEl.textContent = kart.heldItem.name;
                     if (hintEl) {
-                        hintEl.textContent = `🔥 PRESS ${keyText} NOW!`;
+                        hintEl.textContent = `PRESS ${keyText} NOW!`;
                         hintEl.className = 'text-[9px] font-black text-[#00F5E1] uppercase mt-0.5 animate-pulse';
                     }
                 } else {
@@ -2063,7 +2035,6 @@
         function triggerUseItem(kart) {
             if (gameState !== 'RACING' || !kart || kart.finished) return;
 
-            // If roulette is still spinning when player presses Use Item, lock the item immediately and fire it on next press (or lock & fire!)
             if (kart.rouletteTimer > 0) {
                 lockRouletteItem(kart);
                 return;
@@ -2071,7 +2042,7 @@
 
             if (!kart.heldItem) {
                 if (kart.isHuman) {
-                    setCommentary(`${kart.playerLabel}: No item held! Drive through a glowing 🎁 LNG crate first!`);
+                    setCommentary(`${kart.playerLabel}: No item held! Drive through a glowing LNG crate first!`);
                 }
                 return;
             }
@@ -2084,20 +2055,16 @@
             }
 
             if (item.id === 'condensate') {
-                // High-Speed Clean Gas Boost
                 kart.boostTimer = 2.6;
                 kart.speed = Math.max(kart.speed, kart.spec.maxSpeed * 1.32);
                 if (kart.isHuman) sfx.playBoostRoar();
             } else if (item.id === 'drillbit') {
-                // Spawn Homing Cryo Rocket ahead of kart
                 spawnDrillMissile(kart);
                 if (kart.isHuman) sfx.playBoostRoar();
             } else if (item.id === 'crude') {
-                // Drop Cryo Frost Patch behind kart
                 spawnCrudeOilSlick(kart);
                 if (kart.isHuman) sfx.playTone(220, 90, 0.25, 'sine', 0.16);
             } else if (item.id === 'seismic') {
-                // 3D Sonar Shockwave slows rivals + gives slight boost
                 seismicPulseTimer = 1.6;
                 animatedProps.seismicRing.position.copy(kart.position);
                 animatedProps.seismicRing.position.y += 1.0;
@@ -2113,7 +2080,6 @@
                 kart.boostTimer = Math.max(kart.boostTimer, 1.4);
                 if (kart.isHuman) sfx.playSeismicThump();
             } else if (item.id === 'bop') {
-                // LNG Tank Dome Invincibility Shield
                 kart.shieldTimer = 6.5;
                 kart.boostTimer = Math.max(kart.boostTimer, 2.0);
                 if (kart.isHuman) sfx.playItemLock();
@@ -2151,7 +2117,6 @@
             dropPos.y += 0.16;
 
             const slickGeo = new THREE.CylinderGeometry(3.8, 4.2, 0.25, 14);
-            // Icy Cryogenic Frost Patch (-162°C LNG Spill)
             const slickMat = new THREE.MeshPhongMaterial({
                 color: 0x38bdf8,
                 emissive: 0x0284c7,
@@ -2190,7 +2155,7 @@
                         cdEl.textContent = 'GO!';
                         sfx.playCountdown(true);
                         sfx.startBGM();
-                        setCommentary('GREEN LIGHT! 5 LAPS — GO, GO, GO!');
+                        setCommentary('GREEN LIGHT! 5 LAPS - GO, GO, GO!');
                     }
                 }
 
@@ -2206,9 +2171,7 @@
 
             raceTimer += dt;
 
-            // 1. Update each Kart (P1, P2 & AI)
             karts.forEach((kart) => {
-                // Decrement active timers
                 if (kart.rouletteTimer > 0) {
                     const prevTick = Math.floor(kart.rouletteTimer * 8);
                     kart.rouletteTimer -= dt;
@@ -2226,14 +2189,14 @@
                 if (kart.shieldTimer > 0) kart.shieldTimer -= dt;
                 if (kart.seismicSlowTimer > 0) kart.seismicSlowTimer -= dt;
                 if (kart.hopTimer > 0) kart.hopTimer -= dt;
+                if (kart.wallHitCooldown > 0) kart.wallHitCooldown -= dt;
+                if (kart.bumpCooldown > 0) kart.bumpCooldown -= dt;
 
-                // Determine Controls (P1 vs P2 vs AI Autopilot)
                 let throttle = 0;
                 let rawSteer = 0;
                 let wantsDrift = false;
 
                 if (kart.isPlayer && !kart.finished) {
-                    // In 1-Player mode, allow BOTH WASD and Arrow keys for P1
                     const up = keysP1.up || (numPlayers === 1 && keysP2.up);
                     const down = keysP1.down || (numPlayers === 1 && keysP2.down);
                     const left = keysP1.left || (numPlayers === 1 && keysP2.left);
@@ -2252,7 +2215,6 @@
                     if (keysP2.right) rawSteer = -1;
                     wantsDrift = keysP2.drift;
                 } else {
-                    // AI Waypoint Steering + Rubber-Banding
                     const lookAheadIdx = (kart.trackIndex + 12) % TRACK_SAMPLES;
                     const wpCenter = trackPoints[lookAheadIdx];
                     const wpRight = trackNormals[lookAheadIdx];
@@ -2267,7 +2229,6 @@
                     rawSteer = THREE.MathUtils.clamp(angleDiff * 2.2, -1, 1);
                     throttle = 1.0;
 
-                    // AI uses held power-ups automatically
                     if (kart.heldItem && !kart.finished) {
                         kart.aiItemDelay -= dt;
                         if (kart.aiItemDelay <= 0) {
@@ -2277,16 +2238,13 @@
                     }
                 }
 
-                // Smooth steering interpolation to eliminate twitchiness & make reversing intuitive
                 kart.steerAngle = THREE.MathUtils.lerp(kart.steerAngle, rawSteer, Math.min(1, dt * 14));
 
-                // Handle Spinout State
                 if (kart.spinoutTimer > 0) {
                     kart.spinoutTimer -= dt;
                     kart.speed *= 0.92;
                     kart.visual.group.rotation.y += 14 * dt;
                 } else {
-                    // Top Speed & Rubber-banding calculation
                     let topSpeed = kart.spec.maxSpeed;
                     if (!kart.isHuman && playerKart) {
                         const leadProgress = numPlayers === 2 && player2Kart
@@ -2301,31 +2259,25 @@
                     if (kart.shieldTimer > 0) topSpeed *= 1.12;
                     if (kart.seismicSlowTimer > 0) topSpeed *= 0.65;
 
-                    // Improved Braking, Forward Acceleration & Smooth Reverse Acceleration
                     const maxReverseSpeed = 46;
                     if (throttle > 0) {
                         if (kart.speed < 0) {
-                            // Fast braking out of reverse
                             kart.speed += kart.spec.accelRate * 2.4 * dt;
                         } else {
                             kart.speed += kart.spec.accelRate * throttle * dt;
                         }
                     } else if (throttle < 0) {
                         if (kart.speed > 2.0) {
-                            // Responsive braking while moving forward
                             kart.speed -= kart.spec.accelRate * 2.1 * dt;
                         } else {
-                            // Smooth, high-torque reversing when back arrow / S is held
                             kart.speed -= kart.spec.accelRate * 0.95 * dt;
                         }
                     } else {
-                        // Natural coasting friction
                         kart.speed *= Math.pow(0.38, dt);
                         if (Math.abs(kart.speed) < 0.6) kart.speed = 0;
                     }
                     kart.speed = THREE.MathUtils.clamp(kart.speed, -maxReverseSpeed, topSpeed);
 
-                    // Drift & Mini-Turbo Mechanics (Only when driving forward)
                     if (wantsDrift && Math.abs(rawSteer) > 0.1 && kart.speed > 42) {
                         if (!kart.isDrifting) {
                             kart.isDrifting = true;
@@ -2334,13 +2286,12 @@
                         }
                         kart.driftCharge = Math.min(100, kart.driftCharge + 55 * dt);
                     } else if (kart.isDrifting) {
-                        // Release drift -> trigger Mini-Turbo if charged!
                         if (kart.driftCharge >= 42) {
                             kart.boostTimer = Math.max(kart.boostTimer, kart.driftCharge >= 82 ? 1.85 : 1.05);
                             kart.speed = Math.max(kart.speed, kart.spec.maxSpeed * 1.25);
                             if (kart.isHuman) {
                                 sfx.playBoostRoar();
-                                setCommentary(`${kart.playerLabel}: ${kart.driftCharge >= 82 ? '⚡ SUPER LNG DRIFT BOOST!' : '💨 MINI DRIFT BOOST!'}`);
+                                setCommentary(`${kart.playerLabel}: ${kart.driftCharge >= 82 ? 'SUPER LNG DRIFT BOOST!' : 'MINI DRIFT BOOST!'}`);
                             }
                         }
                         kart.isDrifting = false;
@@ -2348,7 +2299,6 @@
                         kart.driftCharge = 0;
                     }
 
-                    // Improved Turning Physics (Clean low-speed & reverse steering without jitter)
                     const absSpeed = Math.abs(kart.speed);
                     if (absSpeed > 0.5) {
                         const isReversing = kart.speed < -0.5;
@@ -2356,33 +2306,32 @@
                             ? THREE.MathUtils.clamp(absSpeed / 20, 0.55, 0.95)
                             : THREE.MathUtils.clamp(absSpeed / 30, 0.42, 1.0);
                         const driftMultiplier = kart.isDrifting ? 1.25 : 1.0;
-                        // Invert yaw direction smoothly when backing up, just like a real car/kart
                         const reverseSteerDir = isReversing ? -1 : 1;
                         kart.heading += kart.steerAngle * kart.spec.turnSpeed * driftMultiplier * speedFactor * reverseSteerDir * dt;
                     }
 
-                    // Visual yaw angle during drift
                     const driftYaw = kart.isDrifting ? kart.driftDir * 0.22 : 0;
                     kart.visual.group.rotation.y = kart.heading + driftYaw;
                 }
 
-                // Advance Position along heading
                 kart.position.x += Math.sin(kart.heading) * kart.speed * dt;
                 kart.position.z += Math.cos(kart.heading) * kart.speed * dt;
 
-                // Snap to Track Surface & Wall-Gliding Safety Barrier Alignment
                 const tInfo = getClosestTrackInfo(kart.position, kart.trackIndex);
                 kart.trackIndex = tInfo.index;
 
-                // Check lateral boundary against safety barriers + auto-align heading so karts never get stuck
+                // Boundary collision against safety barriers + -100 PTS penalty
                 const maxOffset = TRACK_HALF_WIDTH - 2.2;
                 if (Math.abs(tInfo.lateralOffset) > maxOffset) {
                     const clampedLat = Math.sign(tInfo.lateralOffset) * maxOffset;
                     kart.position.x = tInfo.center.x + tInfo.right.x * clampedLat;
                     kart.position.z = tInfo.center.z + tInfo.right.z * clampedLat;
+                    if (Math.abs(kart.speed) > 12 && kart.wallHitCooldown <= 0) {
+                        kart.wallHitCooldown = 0.85;
+                        applyHitPenalty(kart, 'A BARRIER');
+                    }
                     kart.speed *= 0.93;
 
-                    // Gently nudge heading parallel to track tangent when scraping walls forward
                     if (kart.speed > 5) {
                         const trackAngle = Math.atan2(tInfo.tangent.x, tInfo.tangent.z);
                         let diff = trackAngle - kart.heading;
@@ -2392,12 +2341,10 @@
                     }
                 }
 
-                // Height + Hop Arc
                 const hopHeight = kart.hopTimer > 0 ? Math.sin((kart.hopTimer / 0.18) * Math.PI) * 1.2 : 0;
                 kart.position.y = tInfo.center.y + hopHeight;
                 kart.visual.group.position.copy(kart.position);
 
-                // Toggle visual effects on kart (Flames, Shield, Drift Sparks)
                 const showFlames = kart.boostTimer > 0;
                 kart.visual.flames[0].visible = showFlames;
                 kart.visual.flames[1].visible = showFlames;
@@ -2411,7 +2358,6 @@
                     kart.visual.sparkMat.color.setHex(sparkColor);
                 }
 
-                // 5-Lap Crossing Detection
                 if (kart.lastU > 0.85 && tInfo.u < 0.15) {
                     if (!kart.finished) {
                         const lapDuration = raceTimer - kart.lastLapStamp;
@@ -2422,7 +2368,6 @@
                             kart.finished = true;
                             kart.finishTime = raceTimer;
 
-                            // Check if all human players have finished
                             const humansDone = numPlayers === 2
                                 ? (playerKart.finished && player2Kart && player2Kart.finished)
                                 : playerKart.finished;
@@ -2431,7 +2376,7 @@
                                 finishRace();
                             } else if (kart.isHuman) {
                                 sfx.playLapChime(true);
-                                setCommentary(`🏁 ${kart.playerLabel} FINISHED ALL ${TOTAL_LAPS} LAPS!`);
+                                setCommentary(`${kart.playerLabel} FINISHED ALL ${TOTAL_LAPS} LAPS!`);
                             }
                         } else {
                             kart.lap++;
@@ -2439,7 +2384,7 @@
                                 const isFinal = kart.lap === TOTAL_LAPS;
                                 if (isFinal) sfx.isFinalLap = true;
                                 sfx.playLapChime(isFinal);
-                                setCommentary(isFinal ? `🔔 ${kart.playerLabel}: FINAL LAP (LAP ${TOTAL_LAPS}/${TOTAL_LAPS})!` : `${kart.playerLabel}: LAP ${kart.lap} OF ${TOTAL_LAPS}!`);
+                                setCommentary(isFinal ? `${kart.playerLabel}: FINAL LAP (LAP ${TOTAL_LAPS}/${TOTAL_LAPS})!` : `${kart.playerLabel}: LAP ${kart.lap} OF ${TOTAL_LAPS}!`);
                             }
                         }
                     }
@@ -2450,18 +2395,16 @@
                 kart.u = tInfo.u;
                 kart.totalProgress = (kart.lap - 1) + kart.u;
 
-                // Check Speed Boost Pads
                 animatedProps.boostChevrons.forEach(pad => {
                     if (kart.position.distanceToSquared(pad.position) < pad.radius * pad.radius) {
                         if (kart.boostTimer <= 0.2 && kart.isHuman) {
                             sfx.playBoostRoar();
-                            setCommentary(`⚡ ${kart.playerLabel} HIT GAS PRESSURE BOOST PAD!`);
+                            setCommentary(`${kart.playerLabel} HIT GAS PRESSURE BOOST PAD!`);
                         }
                         kart.boostTimer = Math.max(kart.boostTimer, 1.35);
                     }
                 });
 
-                // Check Item Boxes (Generous pickup radius so players never miss crates)
                 animatedProps.itemCrates.forEach(crate => {
                     if (!crate.active) return;
                     const dx = kart.position.x - crate.basePos.x;
@@ -2477,13 +2420,13 @@
                                 sfx.playRouletteTick();
                                 updateItemHUD();
                                 const keyHint = kart.isPlayer2 ? 'ENTER or /' : 'E or Q';
-                                setCommentary(`🎁 ${kart.playerLabel} GOT CRATE! PRESS [${keyHint}] TO LOCK & USE ITEM!`);
+                                setCommentary(`${kart.playerLabel} GOT CRATE! PRESS [${keyHint}] TO LOCK & USE ITEM!`);
                             }
                         }
                     }
                 });
 
-                // Check Cryo Frost Hazards
+                // Cryo Frost Hazard Hit (-100 PTS)
                 for (let s = activeOilSlicks.length - 1; s >= 0; s--) {
                     const slick = activeOilSlicks[s];
                     if (kart.position.distanceToSquared(slick.position) < 16.0) {
@@ -2491,16 +2434,13 @@
                         activeOilSlicks.splice(s, 1);
                         if (kart.shieldTimer <= 0 && kart.spinoutTimer <= 0) {
                             kart.spinoutTimer = 1.15;
-                            if (kart.isHuman) {
-                                sfx.playSpinout();
-                                setCommentary(`❄️ ${kart.playerLabel} SLIPPED ON CRYO FROST!`);
-                            }
+                            applyHitPenalty(kart, 'CRYO FROST');
                         }
                     }
                 }
             });
 
-            // 2. Kart-to-Kart Bump Collisions
+            // Kart-to-Kart Bump Collisions (-100 PTS on solid bump)
             for (let i = 0; i < karts.length; i++) {
                 for (let j = i + 1; j < karts.length; j++) {
                     const a = karts[i];
@@ -2518,23 +2458,30 @@
                         a.position.z -= nz * overlap;
                         b.position.x += nx * overlap;
                         b.position.z += nz * overlap;
+
+                        if (a.isHuman && a.bumpCooldown <= 0 && (Math.abs(a.speed) > 15 || Math.abs(b.speed) > 15)) {
+                            a.bumpCooldown = 0.9;
+                            applyHitPenalty(a, b.driverUsername);
+                        }
+                        if (b.isHuman && b.bumpCooldown <= 0 && (Math.abs(a.speed) > 15 || Math.abs(b.speed) > 15)) {
+                            b.bumpCooldown = 0.9;
+                            applyHitPenalty(b, a.driverUsername);
+                        }
                     }
                 }
             }
 
-            // 3. Update Active PDC Drill Bit Missiles
+            // Active Cryo Rocket Missiles (-100 PTS on hit)
             for (let p = activeProjectiles.length - 1; p >= 0; p--) {
                 const proj = activeProjectiles[p];
                 proj.life -= dt;
                 proj.mesh.rotation.z += 18 * dt;
 
-                // Follow track spline center + home toward nearest rival ahead
                 const tInfo = getClosestTrackInfo(proj.position, proj.trackIndex);
                 proj.trackIndex = tInfo.index;
                 const nextIdx = (proj.trackIndex + 5) % TRACK_SAMPLES;
                 let targetPos = trackPoints[nextIdx].clone();
 
-                // Look for closest non-owner kart within 55 units
                 let bestTarget = null;
                 let bestDistSq = 55 * 55;
                 karts.forEach(k => {
@@ -2554,7 +2501,6 @@
                 proj.mesh.position.copy(proj.position);
                 proj.mesh.lookAt(proj.position.clone().add(dir));
 
-                // Check hit against karts
                 let hit = false;
                 karts.forEach(k => {
                     if (k !== proj.owner && !hit) {
@@ -2563,12 +2509,10 @@
                             if (k.shieldTimer <= 0) {
                                 k.spinoutTimer = 1.3;
                                 k.speed *= 0.25;
-                                if (k.isHuman) {
-                                    sfx.playSpinout();
-                                    setCommentary(`🚀 ${k.playerLabel} HIT BY A CRYO ROCKET!`);
-                                } else if (proj.owner.isHuman) {
+                                applyHitPenalty(k, 'A CRYO ROCKET');
+                                if (proj.owner.isHuman && !k.isHuman) {
                                     sfx.playSeismicThump();
-                                    setCommentary(`🎯 ROCKET HIT ${k.spec.name.toUpperCase()}!`);
+                                    setCommentary(`ROCKET HIT ${k.driverUsername.toUpperCase()}!`);
                                 }
                             }
                         }
@@ -2581,7 +2525,6 @@
                 }
             }
 
-            // 4. Update Rankings (1st - 4th)
             const sorted = [...karts].sort((a, b) => {
                 if (a.finished && b.finished) return a.finishTime - b.finishTime;
                 if (a.finished) return -1;
@@ -2590,7 +2533,6 @@
             });
             sorted.forEach((k, idx) => { k.rank = idx + 1; });
 
-            // 5. Update Audio & HUD (Only run engine audio while actively racing)
             if (playerKart) {
                 const anyHumanRacing = numPlayers === 2
                     ? (!playerKart.finished || (player2Kart && !player2Kart.finished))
@@ -2613,25 +2555,21 @@
          * 8. CAMERA, ANIMATED PROPS & MINIMAP RENDERING
          ********************************************************************/
         function updateEnvironmentAnimations(dt, totalElapsed) {
-            // Animate offshore flare tower fire particles
             animatedProps.flareParticles.forEach(fp => {
                 fp.phase += dt * fp.speed;
                 fp.mesh.position.y = fp.base.y + Math.sin(fp.phase) * 3.5;
                 fp.mesh.scale.setScalar(0.7 + Math.sin(fp.phase * 0.5) * 0.3);
             });
 
-            // Animate onshore nodding donkey pumpjacks
             animatedProps.pumpjacks.forEach(pj => {
                 const angle = Math.sin(totalElapsed * 1.8 + pj.phase) * 0.28;
                 pj.pivot.rotation.x = angle;
             });
 
-            // Animate water mesh motion
             if (animatedProps.waterMesh) {
                 animatedProps.waterMesh.position.y = -2.2 + Math.sin(totalElapsed * 1.2) * 0.15;
             }
 
-            // Animate subsea item crates bobbing up and down
             animatedProps.itemCrates.forEach(crate => {
                 if (!crate.active) {
                     crate.respawnTimer -= dt;
@@ -2645,7 +2583,6 @@
                 }
             });
 
-            // Animate seismic shockwave ring expansion
             if (animatedProps.seismicRing && animatedProps.seismicRing.visible) {
                 const sc = animatedProps.seismicRing.scale.x + dt * 25;
                 animatedProps.seismicRing.scale.set(sc, sc, sc);
@@ -2701,6 +2638,11 @@
             document.getElementById('hud-lap').textContent = `${Math.min(TOTAL_LAPS, playerKart.lap)} / ${TOTAL_LAPS}`;
             document.getElementById('hud-time').textContent = formatTime(raceTimer);
 
+            const hitsEl = document.getElementById('hud-hits');
+            if (hitsEl) {
+                hitsEl.textContent = `${playerKart.hitCount} (-${playerKart.penaltyPoints})`;
+            }
+
             const kmhSpeed = Math.round(Math.abs(playerKart.speed) * 2.4);
             document.getElementById('hud-speed').textContent = kmhSpeed;
 
@@ -2718,7 +2660,6 @@
             const speedPct = Math.min(100, Math.round((Math.abs(playerKart.speed) / 135) * 100));
             document.getElementById('speed-bar').style.width = `${speedPct}%`;
 
-            // Update Player 2 HUD if in Split-Screen Mode
             if (numPlayers === 2 && player2Kart) {
                 const r2 = player2Kart.rank;
                 document.getElementById('p2-hud-pos').innerHTML = `${r2}<span class="text-lg">${suffixes[r2 - 1] || 'th'}</span>`;
@@ -2738,7 +2679,6 @@
             const cx = c.width / 2 + 4;
             const cy = c.height / 2 - 2;
 
-            // Draw Track Loop
             ctx.beginPath();
             for (let i = 0; i < TRACK_SAMPLES; i += 4) {
                 const pt = trackPoints[i];
@@ -2756,12 +2696,10 @@
             ctx.lineWidth = 1.8;
             ctx.stroke();
 
-            // Draw Start Line Marker
             const st = trackPoints[0];
             ctx.fillStyle = '#00F5E1';
             ctx.fillRect(cx + st.x * scale - 3, cy + st.z * scale - 3, 6, 6);
 
-            // Draw Kart Dots
             karts.forEach(k => {
                 const kx = cx + k.position.x * scale;
                 const ky = cy + k.position.z * scale;
@@ -2788,26 +2726,33 @@
 
         function updateRaceSummaryCard() {
             const p1Name = (document.getElementById('p1-username-input')?.value || 'FLNG_Racer1').trim();
+            const p1PodVal = document.getElementById('p1-pod-select')?.value || 'Upstream';
             const p2Name = (document.getElementById('p2-username-input')?.value || 'Cryo_Racer2').trim();
+            const p2PodVal = document.getElementById('p2-pod-select')?.value || 'Plant';
             const p1Spec = KART_ROSTER[selectedKartIndex];
             const p2Spec = KART_ROSTER[selectedP2KartIndex];
 
             const modeEl = document.getElementById('summary-mode');
             const p1El = document.getElementById('summary-p1');
+            const p1PodEl = document.getElementById('summary-p1-pod');
             const p1KartEl = document.getElementById('summary-p1-kart');
             const p2El = document.getElementById('summary-p2');
+            const p2PodEl = document.getElementById('summary-p2-pod');
             const p2KartEl = document.getElementById('summary-p2-kart');
 
             if (modeEl) modeEl.textContent = numPlayers === 2 ? '2P Split-Screen' : '1 Player vs AI';
             if (p1El) p1El.textContent = p1Name;
+            if (p1PodEl) p1PodEl.textContent = `Pod: ${p1PodVal}`;
             if (p1KartEl && p1Spec) p1KartEl.textContent = `${p1Spec.name} (${p1Spec.kartName})`;
 
             if (numPlayers === 2 && p2Spec) {
                 if (p2El) p2El.textContent = p2Name;
+                if (p2PodEl) p2PodEl.textContent = `Pod: ${p2PodVal}`;
                 if (p2KartEl) p2KartEl.textContent = `${p2Spec.name} (${p2Spec.kartName})`;
             } else {
                 if (p2El) p2El.textContent = '3 AI Rivals';
-                if (p2KartEl) p2KartEl.textContent = '5 Laps • Offshore to LNG';
+                if (p2PodEl) p2PodEl.textContent = '5 Laps • -100/Hit';
+                if (p2KartEl) p2KartEl.textContent = 'Full Grid';
             }
         }
 
@@ -2820,14 +2765,16 @@
             const btn2P = document.getElementById('btn-ctrl-mode-2p');
 
             const p1Name = (document.getElementById('p1-username-input')?.value || 'Player 1').trim();
+            const p1PodVal = document.getElementById('p1-pod-select')?.value || 'Upstream';
             const p2Name = (document.getElementById('p2-username-input')?.value || 'Player 2').trim();
+            const p2PodVal = document.getElementById('p2-pod-select')?.value || 'Plant';
             const p1Spec = KART_ROSTER[selectedKartIndex];
             const p2Spec = KART_ROSTER[selectedP2KartIndex];
 
             const p1Tag = document.getElementById('ctrl-p1-name-tag');
             const p2Tag = document.getElementById('ctrl-p2-name-tag');
-            if (p1Tag && p1Spec) p1Tag.textContent = `${p1Name} • ${p1Spec.name}`;
-            if (p2Tag && p2Spec) p2Tag.textContent = `${p2Name} • ${p2Spec.name}`;
+            if (p1Tag && p1Spec) p1Tag.textContent = `${p1Name} (${p1PodVal}) • ${p1Spec.name}`;
+            if (p2Tag && p2Spec) p2Tag.textContent = `${p2Name} (${p2PodVal}) • ${p2Spec.name}`;
 
             if (numPlayers === 1) {
                 if (layout1P) {
@@ -2839,11 +2786,11 @@
                     layout2P.classList.remove('grid');
                 }
                 if (badge) {
-                    badge.textContent = '👤 1 PLAYER SELECTED';
+                    badge.textContent = '1 PLAYER SELECTED';
                     badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-racing font-bold uppercase bg-[#00A19C]/25 border border-[#00F5E1] text-[#00F5E1]';
                 }
                 if (subtitle) {
-                    subtitle.textContent = `Instructions for ${p1Name} (Single Player vs 3 AI). Drive with WASD or Arrow Keys!`;
+                    subtitle.textContent = `Instructions for ${p1Name} (${p1PodVal} Pod) vs 3 AI. Drive with WASD or Arrow Keys!`;
                 }
                 if (btn1P && btn2P) {
                     btn1P.className = 'px-3 py-1.5 rounded-lg font-racing text-[10px] font-bold uppercase bg-[#00A19C] text-white border border-[#00F5E1] cursor-pointer transition';
@@ -2859,11 +2806,11 @@
                     layout2P.classList.add('grid');
                 }
                 if (badge) {
-                    badge.textContent = '👥 2 PLAYERS (SPLIT-SCREEN)';
+                    badge.textContent = '2 PLAYERS (SPLIT-SCREEN)';
                     badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-racing font-bold uppercase bg-amber-400/20 border border-amber-300 text-amber-300';
                 }
                 if (subtitle) {
-                    subtitle.textContent = `Split-Screen Controls for ${p1Name} (Left Screen) & ${p2Name} (Right Screen) + 2 AI Rivals!`;
+                    subtitle.textContent = `Split-Screen Controls for ${p1Name} (${p1PodVal}) & ${p2Name} (${p2PodVal}) + 2 AI Rivals!`;
                 }
                 if (btn1P && btn2P) {
                     btn2P.className = 'px-3 py-1.5 rounded-lg font-racing text-[10px] font-bold uppercase bg-amber-500 text-slate-950 border border-amber-300 cursor-pointer transition';
@@ -3005,14 +2952,22 @@
         }
 
         function startNewRace() {
-            // Capture registered usernames from the start screen inputs
             const p1Input = document.getElementById('p1-username-input');
+            const p1PodEl = document.getElementById('p1-pod-select');
             const p2Input = document.getElementById('p2-username-input');
+            const p2PodEl = document.getElementById('p2-pod-select');
+
             if (p1Input && p1Input.value.trim()) {
                 player1Username = p1Input.value.trim().slice(0, 16);
             }
+            if (p1PodEl && p1PodEl.value) {
+                player1Pod = p1PodEl.value;
+            }
             if (p2Input && p2Input.value.trim()) {
                 player2Username = p2Input.value.trim().slice(0, 16);
+            }
+            if (p2PodEl && p2PodEl.value) {
+                player2Pod = p2PodEl.value;
             }
 
             sfx.init();
@@ -3027,7 +2982,6 @@
             hud.classList.remove('hidden');
             hud.classList.add('flex');
 
-            // Toggle 2P Split-Screen UI Elements
             const splitDiv = document.getElementById('split-divider');
             const p2Hud = document.getElementById('p2-hud-panel');
             const p2ItemBox = document.getElementById('p2-item-box-ui');
@@ -3053,7 +3007,7 @@
             gameState = 'COUNTDOWN';
             updateItemHUD();
             updateHUD();
-            setCommentary('LNG Turbines ready... Watch the starting lights!');
+            setCommentary(`LNG Turbines ready (${player1Pod} Pod)... Watch the starting lights!`);
         }
 
         function finishRace() {
@@ -3062,7 +3016,6 @@
             sfx.stopBGM();
             sfx.playVictoryFanfare();
 
-            // Estimate completion times for any AI karts still on track
             karts.forEach(k => {
                 if (!k.finished) {
                     const remaining = Math.max(0.05, TOTAL_LAPS - k.totalProgress);
@@ -3071,29 +3024,41 @@
                 }
             });
 
-            const sorted = [...karts].sort((a, b) => a.finishTime - b.finishTime);
-            const pRank = sorted.findIndex(k => k.isPlayer) + 1;
+            // Rank drivers by net championship score (or finish order tiebreaker)
+            const sorted = [...karts].sort((a, b) => {
+                const rankA = [...karts].sort((x, y) => x.finishTime - y.finishTime).findIndex(x => x === a) + 1;
+                const rankB = [...karts].sort((x, y) => x.finishTime - y.finishTime).findIndex(x => x === b) + 1;
+                const scoreA = calculateOverallScore(rankA, a.finishTime, a.penaltyPoints);
+                const scoreB = calculateOverallScore(rankB, b.finishTime, b.penaltyPoints);
+                if (scoreB !== scoreA) return scoreB - scoreA;
+                return a.finishTime - b.finishTime;
+            });
+
+            const finishOrder = [...karts].sort((a, b) => a.finishTime - b.finishTime);
+            const pFinishRank = finishOrder.findIndex(k => k.isPlayer) + 1;
 
             const titles = [
-                '🏆 1ST PLACE! YOU WON THE LNG GRAND PRIX!',
-                '🥈 2ND PLACE! GREAT PODIUM FINISH!',
-                '🥉 3RD PLACE! PODIUM FINISH!',
-                '🏁 4TH PLACE! GOOD 5-LAP RACE!'
+                '1ST PLACE! YOU WON THE LNG GRAND PRIX!',
+                '2ND PLACE! GREAT PODIUM FINISH!',
+                '3RD PLACE! PODIUM FINISH!',
+                '4TH PLACE! GOOD 5-LAP RACE!'
             ];
             if (numPlayers === 2) {
                 const winner = sorted[0];
                 document.getElementById('results-title').textContent = winner.isHuman
-                    ? `🏆 ${winner.playerLabel} (${winner.spec.name.toUpperCase()}) WINS!`
-                    : titles[pRank - 1];
+                    ? `${winner.playerLabel} (${winner.driverUsername}) WINS!`
+                    : titles[pFinishRank - 1];
             } else {
-                document.getElementById('results-title').textContent = titles[pRank - 1];
+                document.getElementById('results-title').textContent = titles[pFinishRank - 1];
             }
 
             const listEl = document.getElementById('standings-list');
             listEl.innerHTML = '';
             sorted.forEach((k, idx) => {
                 const row = document.createElement('div');
-                const kScore = calculateOverallScore(idx + 1, k.finishTime);
+                const kFinishRank = finishOrder.findIndex(x => x === k) + 1;
+                const kScore = calculateOverallScore(kFinishRank, k.finishTime, k.penaltyPoints);
+                const podBadge = `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 text-[10px] font-bold ml-1">${k.pod}</span>`;
                 const tag = k.isPlayer ? `<span class="text-xs text-[#00F5E1]">(${k.driverUsername})</span>`
                     : (k.isPlayer2 ? `<span class="text-xs text-amber-300">(${k.driverUsername})</span>` : '');
                 row.className = `flex items-center justify-between p-3 rounded-xl border ${k.isHuman ? 'bg-[#00A19C]/25 border-[#00F5E1]' : 'bg-[#101820]/90 border-slate-700'}`;
@@ -3104,44 +3069,44 @@
                             ${k.spec.avatarSvg.replace('w-14 h-14', 'w-9 h-9')}
                         </div>
                         <div>
-                            <div class="font-bold text-sm text-white">${k.spec.name} ${tag}</div>
-                            <div class="text-[11px] text-slate-400">${k.spec.kartName} • ${formatTime(k.finishTime)}</div>
+                            <div class="font-bold text-sm text-white">${k.spec.name} ${tag} ${podBadge}</div>
+                            <div class="text-[11px] text-slate-400">${k.spec.kartName} • ${formatTime(k.finishTime)} • <span class="text-rose-400">${k.hitCount} hits (-${k.penaltyPoints})</span></div>
                         </div>
                     </div>
                     <div class="text-right">
                         <div class="font-racing font-bold text-[#00F5E1] text-sm">${kScore} PTS</div>
-                        <div class="text-[10px] text-slate-400">Overall Score</div>
+                        <div class="text-[10px] text-slate-400">Net Score</div>
                     </div>
                 `;
                 listEl.appendChild(row);
             });
 
-            // Calculate & Automatically Submit Player 1 (and Player 2) Overall Score to Leaderboard
-            lastEarnedP1Score = calculateOverallScore(pRank, playerKart.finishTime);
+            lastEarnedP1Score = calculateOverallScore(pFinishRank, playerKart.finishTime, playerKart.penaltyPoints);
             const earnedEl = document.getElementById('res-earned-score');
             const postUserInput = document.getElementById('post-username-input');
+            const postPodSelect = document.getElementById('post-pod-select');
             if (postUserInput) postUserInput.value = player1Username;
+            if (postPodSelect) postPodSelect.value = player1Pod;
 
             if (numPlayers === 2 && player2Kart) {
-                const p2Rank = sorted.findIndex(k => k.isPlayer2) + 1;
-                const p2Score = calculateOverallScore(p2Rank, player2Kart.finishTime);
+                const p2FinishRank = finishOrder.findIndex(k => k.isPlayer2) + 1;
+                const p2Score = calculateOverallScore(p2FinishRank, player2Kart.finishTime, player2Kart.penaltyPoints);
                 if (earnedEl) {
                     earnedEl.textContent = `${player1Username}: ${lastEarnedP1Score} PTS • ${player2Username}: ${p2Score} PTS`;
                 }
                 if (window.submitDriverScoreToCloud) {
-                    window.submitDriverScoreToCloud(player1Username, lastEarnedP1Score, playerKart.finishTime, pRank, playerKart.spec.name);
-                    window.submitDriverScoreToCloud(player2Username, p2Score, player2Kart.finishTime, p2Rank, player2Kart.spec.name);
+                    window.submitDriverScoreToCloud(player1Username, lastEarnedP1Score, playerKart.finishTime, pFinishRank, playerKart.spec.name, player1Pod);
+                    window.submitDriverScoreToCloud(player2Username, p2Score, player2Kart.finishTime, p2FinishRank, player2Kart.spec.name, player2Pod);
                 }
             } else {
                 if (earnedEl) {
-                    earnedEl.textContent = `${player1Username}: ${lastEarnedP1Score} PTS`;
+                    earnedEl.textContent = `${player1Username} (${player1Pod}): ${lastEarnedP1Score} PTS`;
                 }
                 if (window.submitDriverScoreToCloud) {
-                    window.submitDriverScoreToCloud(player1Username, lastEarnedP1Score, playerKart.finishTime, pRank, playerKart.spec.name);
+                    window.submitDriverScoreToCloud(player1Username, lastEarnedP1Score, playerKart.finishTime, pFinishRank, playerKart.spec.name, player1Pod);
                 }
             }
 
-            // 5-Lap splits for Player 1
             for (let i = 0; i < 5; i++) {
                 const el = document.getElementById(`res-lap${i + 1}`);
                 if (el) {
@@ -3157,12 +3122,10 @@
 
         function setupInputListeners() {
             window.addEventListener('keydown', e => {
-                // Do not trigger driving shortcuts when typing a username in an input field
-                if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+                if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) {
                     return;
                 }
                 const code = e.code;
-                // Player 1 Keys (WASD + Space to Drift + E, Q, or Left Shift to Use Item)
                 if (code === 'KeyW') keysP1.up = true;
                 if (code === 'KeyS') keysP1.down = true;
                 if (code === 'KeyA') keysP1.left = true;
@@ -3176,7 +3139,6 @@
                     if (playerKart) triggerUseItem(playerKart);
                 }
 
-                // Player 2 Keys (Arrow Keys + Right Shift to Drift + Enter / Slash / Numpad0 to Use Item)
                 if (code === 'ArrowUp') { keysP2.up = true; e.preventDefault(); }
                 if (code === 'ArrowDown') { keysP2.down = true; e.preventDefault(); }
                 if (code === 'ArrowLeft') { keysP2.left = true; e.preventDefault(); }
@@ -3211,7 +3173,7 @@
                     playerKart.position.copy(info.center);
                     playerKart.heading = Math.atan2(info.tangent.x, info.tangent.z);
                     playerKart.speed = 0;
-                    setCommentary('🚁 P1 BACK ON TRACK!');
+                    setCommentary('P1 BACK ON TRACK!');
                 }
             });
 
@@ -3230,7 +3192,6 @@
                 if (code === 'ShiftRight') keysP2.drift = false;
             });
 
-            // On-Screen Touch / Mouse Button Binding (Controls Player 1)
             const bindHoldButton = (id, keyProp) => {
                 const btn = document.getElementById(id);
                 const start = (ev) => {
@@ -3271,7 +3232,6 @@
             document.getElementById('btn-ctrl-mode-1p').addEventListener('click', () => setPlayerMode(1));
             document.getElementById('btn-ctrl-mode-2p').addEventListener('click', () => setPlayerMode(2));
 
-            // Multi-Page Wizard Navigation Listeners
             document.getElementById('btn-next-to-2').addEventListener('click', () => showMenuPage(2));
             document.getElementById('btn-back-to-1').addEventListener('click', () => showMenuPage(1));
             document.getElementById('btn-next-to-3').addEventListener('click', () => showMenuPage(3));
@@ -3300,7 +3260,7 @@
 
             document.getElementById('btn-mute').addEventListener('click', (e) => {
                 sfx.muted = !sfx.muted;
-                e.currentTarget.textContent = sfx.muted ? '🔇 MUTED' : '🔊 SOUND ON';
+                e.currentTarget.textContent = sfx.muted ? 'MUTED' : 'SOUND ON';
                 if (sfx.muted) sfx.stopEngine();
             });
 
@@ -3308,24 +3268,30 @@
                 cameraMode = (cameraMode + 1) % 2;
             });
 
-            // Save / Update Username & Score on Post-Race Screen
             const btnSaveScore = document.getElementById('btn-save-score');
             if (btnSaveScore) {
                 btnSaveScore.addEventListener('click', () => {
                     const postInput = document.getElementById('post-username-input');
+                    const postPod = document.getElementById('post-pod-select');
                     if (postInput && postInput.value.trim()) {
                         player1Username = postInput.value.trim().slice(0, 16);
                         const startInput = document.getElementById('p1-username-input');
                         if (startInput) startInput.value = player1Username;
-                        if (playerKart && window.submitDriverScoreToCloud) {
-                            window.submitDriverScoreToCloud(
-                                player1Username,
-                                lastEarnedP1Score,
-                                playerKart.finishTime,
-                                playerKart.rank,
-                                playerKart.spec.name
-                            );
-                        }
+                    }
+                    if (postPod && postPod.value) {
+                        player1Pod = postPod.value;
+                        const startPod = document.getElementById('p1-pod-select');
+                        if (startPod) startPod.value = player1Pod;
+                    }
+                    if (playerKart && window.submitDriverScoreToCloud) {
+                        window.submitDriverScoreToCloud(
+                            player1Username,
+                            lastEarnedP1Score,
+                            playerKart.finishTime,
+                            playerKart.rank,
+                            playerKart.spec.name,
+                            player1Pod
+                        );
                     }
                 });
             }
@@ -3363,7 +3329,6 @@
             totalElapsed += dt;
 
             if (gameState === 'MENU') {
-                // Cinematic orbital flyover of the offshore gas rig & LNG terminal while in menu
                 const angle = totalElapsed * 0.16;
                 camera.position.set(
                     Math.cos(angle) * 230,
@@ -3381,7 +3346,6 @@
             const h = window.innerHeight;
 
             if (numPlayers === 2 && gameState !== 'MENU' && player2Kart) {
-                // Split-Screen Rendering: Left Half = Player 1, Right Half = Player 2
                 renderer.setScissorTest(true);
 
                 const halfW = Math.floor(w * 0.5);
@@ -3421,7 +3385,6 @@
         let auth = null;
         let currentUser = null;
 
-        // Start with an empty leaderboard so only real player scores are shown
         let leaderboardEntries = [];
 
         function formatLbTime(sec) {
@@ -3442,19 +3405,21 @@
                     return `<div class="text-slate-400 text-xs py-2 text-center">No scores yet. Be the first to race!</div>`;
                 }
                 return sorted.slice(0, limit).map((entry, idx) => {
-                    const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`));
+                    const medal = idx === 0 ? '1st' : (idx === 1 ? '2nd' : (idx === 2 ? '3rd' : `#${idx + 1}`));
                     const isCurrentP1 = entry.username && entry.username.toLowerCase() === (document.getElementById('p1-username-input')?.value || '').trim().toLowerCase();
+                    const podTag = entry.pod ? `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 text-[10px] font-bold ml-1">${entry.pod}</span>` : '';
                     return `
                         <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg border ${isCurrentP1 ? 'bg-[#00A19C]/25 border-[#00F5E1]' : 'bg-slate-950/75 border-slate-800'}">
                             <div class="flex items-center gap-2 min-w-0">
-                                <span class="font-racing font-bold text-xs w-6 text-[#00F5E1] shrink-0">${medal}</span>
+                                <span class="font-racing font-bold text-xs w-7 text-[#00F5E1] shrink-0">${medal}</span>
                                 <div class="truncate">
                                     <span class="font-bold text-white">${entry.username}</span>
+                                    ${podTag}
                                     <span class="text-[10px] text-slate-400 ml-1">(${entry.role || 'LNG Driver'} • ${entry.racesPlayed || 1}x)</span>
                                 </div>
                             </div>
                             <div class="flex items-center gap-3 shrink-0">
-                                <span class="text-[10px] text-slate-400 hidden sm:inline">⏱️ ${formatLbTime(entry.bestTime)}</span>
+                                <span class="text-[10px] text-slate-400 hidden sm:inline">${formatLbTime(entry.bestTime)}</span>
                                 <span class="font-racing font-bold text-amber-300 text-xs">${entry.overallScore} PTS</span>
                             </div>
                         </div>
@@ -3481,7 +3446,6 @@
                 auth = getAuth(app);
                 db = getFirestore(app);
 
-                // RULE 3: Authenticate FIRST before any Firestore query
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     await signInWithCustomToken(auth, __initial_auth_token);
                 } else {
@@ -3492,11 +3456,10 @@
                     currentUser = user;
                     if (!user) return;
                     if (statusBadge) {
-                        statusBadge.textContent = '🟢 Live Leaderboard Connected';
+                        statusBadge.textContent = 'Live Leaderboard Connected';
                         statusBadge.className = 'text-[10px] px-2 py-0.5 rounded bg-[#00A19C]/20 text-[#00F5E1] font-semibold';
                     }
 
-                    // RULE 1 & RULE 2: Strict path & simple collection query sorted in JS memory
                     const lbCol = collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
                     onSnapshot(
                         lbCol,
@@ -3522,18 +3485,19 @@
             }
         }
 
-        window.submitDriverScoreToCloud = async function (rawUsername, raceScore, finishTime, rank, roleName) {
+        window.submitDriverScoreToCloud = async function (rawUsername, raceScore, finishTime, rank, roleName, podName) {
             const cleanName = (rawUsername || 'LNG_Driver').trim().slice(0, 16);
+            const cleanPod = podName || 'Upstream';
             const docKey = cleanName.toLowerCase().replace(/[^a-z0-9_-]/g, '_') || 'driver';
             const statusEl = document.getElementById('save-score-status');
 
-            // Update in-memory list immediately for responsive UI
             const existingIdx = leaderboardEntries.findIndex(e => e.username.toLowerCase() === cleanName.toLowerCase());
             let updatedEntry;
             if (existingIdx >= 0) {
                 const prev = leaderboardEntries[existingIdx];
                 updatedEntry = {
                     username: cleanName,
+                    pod: cleanPod,
                     overallScore: (prev.overallScore || 0) + raceScore,
                     bestRaceScore: Math.max(prev.bestRaceScore || 0, raceScore),
                     racesPlayed: (prev.racesPlayed || 1) + 1,
@@ -3546,6 +3510,7 @@
             } else {
                 updatedEntry = {
                     username: cleanName,
+                    pod: cleanPod,
                     overallScore: raceScore,
                     bestRaceScore: raceScore,
                     racesPlayed: 1,
@@ -3559,10 +3524,9 @@
             renderLeaderboardUI();
 
             if (statusEl) {
-                statusEl.textContent = `✅ Saved ${cleanName} (${updatedEntry.overallScore} Overall PTS)!`;
+                statusEl.textContent = `Saved ${cleanName} (${cleanPod}) • ${updatedEntry.overallScore} Overall PTS!`;
             }
 
-            // Persist to cloud if authenticated
             if (db && currentUser) {
                 try {
                     const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard', docKey);
